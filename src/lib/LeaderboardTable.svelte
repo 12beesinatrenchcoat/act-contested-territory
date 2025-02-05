@@ -1,0 +1,57 @@
+<script>
+	let { headers, columns = undefined, data, pureMemories = false } = $props();
+
+	if (!columns) {
+		columns = headers.map((/** @type {string} */ a) => a.toLowerCase());
+	}
+</script>
+
+<table>
+	<thead>
+		<tr>
+			<th>#</th>
+			{#each headers as header}
+				<th>{header}</th>
+			{/each}
+		</tr>
+	</thead>
+	<tbody>
+		{#each data as datum, i}
+			<tr>
+				<td>{i + 1}</td>
+				{#each columns as column}
+					<td
+						class:pm={pureMemories &&
+							column === "score" &&
+							datum[column].startsWith("10'00")}
+						>{datum[column]}</td
+					>
+				{/each}
+			</tr>
+		{/each}
+	</tbody>
+</table>
+
+<style>
+	table {
+		border-collapse: collapse;
+		margin-right: 0.5rem;
+	}
+
+	thead {
+		border: 1px solid black;
+	}
+
+	tr {
+		border-bottom: 1px dotted grey;
+	}
+
+	td {
+		padding: 0.1rem 0.5ch;
+	}
+
+	.pm {
+		color: cornflowerblue;
+		font-weight: 600;
+	}
+</style>
