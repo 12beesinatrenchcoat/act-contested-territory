@@ -100,13 +100,20 @@
 	}
 
 	#leaderboard {
-		padding: 1em 4ch;
+		/* Extra padding on the right to account for scrollbar. */
+		padding: 1em 5ch 1em 4ch;
 		max-height: 90vh;
 	}
 
 	#leaderboard-main {
 		display: flex;
 		gap: 2em;
+	}
+
+	#leaderboard-main > * {
+		flex: 1 1 0px;
+		min-width: 24ch;
+		max-width: 50vw;
 	}
 
 	.big-score {
