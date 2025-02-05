@@ -1,0 +1,7 @@
+@import url("./reset.css");
+
+body {
+	margin: 0;
+	background: lightgrey;
+	font-family: "Titillium Web", sans-serif;
+}
