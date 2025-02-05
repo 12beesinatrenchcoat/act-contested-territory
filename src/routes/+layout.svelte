@@ -1,7 +1,7 @@
 <script>
 	import "../app.css";
 	let { data, children } = $props();
-	const { map, leaderboard } = data;
+	const { map } = data;
 
 	const { totals } = map;
 
