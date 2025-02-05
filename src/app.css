@@ -9,7 +9,7 @@ body {
 	margin: 0;
 	background: lightgrey;
 	font-family: "Titillium Web", sans-serif;
-	font-size: clamp(14px, 12.148px + 0.617vw, 24px);
+	font-size: clamp(12px, 10.154px + 0.513vw, 20px);
 }
 
 h1 {

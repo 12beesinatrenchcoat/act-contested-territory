@@ -19,7 +19,7 @@
 	});
 </script>
 
-<dialog bind:this={leaderboardDialog} onclose={() => close("")}>
+<dialog bind:this={leaderboardDialog} onclose={() => close()}>
 	<div id="leaderboard">
 		{#if selectedIndex && selectedName}
 			<div id="leaderboard-main">
@@ -40,29 +40,28 @@
 				<LeaderboardTable
 					headers={["Player", "Score", "Weighted"]}
 					data={leaderboard[selectedName].light}
-					pureMemories={true}
+					scoreHighlighting={true}
 				/>
 
 				<LeaderboardTable
 					headers={["Player", "Score", "Weighted"]}
 					data={leaderboard[selectedName].conflict}
-					pureMemories={true}
+					scoreHighlighting={true}
 				/>
 			</div>
-
-			<div>tile id {selectedIndex}</div>
 		{/if}
 
-		<div>
+		<footer>
 			<button onclick={() => leaderboardDialog.close()}>Close</button>
-		</div>
+			<p>{selectedName} - index {selectedIndex}</p>
+		</footer>
 	</div>
 </dialog>
 
 <style>
 	dialog {
 		padding: 0 0.5rem 0 1rem;
-		width: 96vw;
+		max-width: 90vw;
 	}
 
 	#leaderboard {
@@ -76,6 +75,7 @@
 
 	#leaderboard-main > h1 {
 		grid-column: span 2;
+		max-width: 32ch;
 	}
 
 	#leaderboard-main div:has(.big-score) {
@@ -96,5 +96,16 @@
 
 	.conflict .big-score {
 		color: var(--conflict);
+	}
+
+	footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin: 1em 0;
+	}
+
+	footer > * {
+		margin: 0;
 	}
 </style>

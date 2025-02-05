@@ -1,5 +1,10 @@
 <script>
-	let { headers, columns = undefined, data, pureMemories = false } = $props();
+	let {
+		headers,
+		columns = undefined,
+		data,
+		scoreHighlighting = false,
+	} = $props();
 
 	if (!columns) {
 		columns = headers.map((/** @type {string} */ a) => a.toLowerCase());
@@ -21,11 +26,18 @@
 				<td>{i + 1}</td>
 				{#each columns as column}
 					<td
-						class:pm={pureMemories &&
+						class:pm={scoreHighlighting &&
 							column === "score" &&
 							datum[column].startsWith("10'00")}
-						>{datum[column]}</td
+						class:ex-plus={scoreHighlighting &&
+							column === "score" &&
+							datum[column].startsWith("09'9")}
+						class:ex={scoreHighlighting &&
+							column === "score" &&
+							datum[column].startsWith("09'8")}
 					>
+						{datum[column]}
+					</td>
 				{/each}
 			</tr>
 		{/each}
@@ -52,6 +64,15 @@
 
 	.pm {
 		color: cornflowerblue;
+		font-weight: 700;
+	}
+
+	.ex-plus {
+		color: blueviolet;
 		font-weight: 600;
+	}
+
+	.ex {
+		color: blueviolet;
 	}
 </style>
