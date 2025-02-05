@@ -5,9 +5,11 @@
 	const { data } = $props();
 	const { map, leaderboard } = data;
 
-	let selectedIndex = $state(1);
-	let selectedName = $state("Snow White [FTR]");
-	let selectedValues = $derived(map.values[selectedIndex]);
+	let selectedIndex = $state(-1);
+	let selectedName = $state("");
+	let selectedValues = $derived(
+		selectedIndex ? map.values[selectedIndex] : null,
+	);
 
 	/**
 	 * @type {HTMLDialogElement}
@@ -48,31 +50,33 @@
 		bind:this={leaderboardDialog}
 		onclose={() => handleChange("")}
 	>
-		<h1>
-			{selectedName}
-		</h1>
+		{#if selectedIndex && selectedName}
+			<h1>
+				{selectedName}
+			</h1>
 
-		<div id="leaderboard-main">
-			<div class="light">
-				<h2>Light</h2>
-				<div class="big-score">{selectedValues[3]}</div>
-				<Leaderboard
-					headers={["Player", "Score", "Weighted"]}
-					data={leaderboard[selectedName].light}
-				/>
+			<div id="leaderboard-main">
+				<div class="light">
+					<h2>Light</h2>
+					<div class="big-score">{selectedValues[3]}</div>
+					<Leaderboard
+						headers={["Player", "Score", "Weighted"]}
+						data={leaderboard[selectedName].light}
+					/>
+				</div>
+
+				<div class="conflict">
+					<h2>Conflict</h2>
+					<div class="big-score">{selectedValues[4]}</div>
+					<Leaderboard
+						headers={["Player", "Score", "Weighted"]}
+						data={leaderboard[selectedName].conflict}
+					/>
+				</div>
 			</div>
 
-			<div class="conflict">
-				<h2>Conflict</h2>
-				<div class="big-score">{selectedValues[4]}</div>
-				<Leaderboard
-					headers={["Player", "Score", "Weighted"]}
-					data={leaderboard[selectedName].conflict}
-				/>
-			</div>
-		</div>
-
-		<div>tile id {selectedIndex}</div>
+			<div>tile id {selectedIndex}</div>
+		{/if}
 
 		<div>
 			<button onclick={() => leaderboardDialog.close()}>Close</button>
