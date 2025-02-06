@@ -70,9 +70,11 @@
 	}
 
 	tr {
+		text-align: left;
 		border-bottom: 1px dotted grey;
 	}
 
+	th,
 	td {
 		padding: 0.1rem 0.5ch;
 	}
