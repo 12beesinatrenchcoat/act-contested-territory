@@ -35,6 +35,10 @@
 		padding: 0;
 	}
 
+	img {
+		height: 100%;
+	}
+
 	p {
 		margin: 0;
 		position: absolute;
