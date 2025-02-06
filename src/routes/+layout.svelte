@@ -6,7 +6,7 @@
 	const { totals } = map;
 
 	let now = $state(Date.now());
-	let timeUntilEnd = $derived(1738454400000 - now);
+	let timeUntilEnd = $derived(1746144000000 - now);
 	let timeUntilEndString = $derived(
 		Math.floor(timeUntilEnd / 86_400_000) +
 			"d " +
@@ -20,11 +20,11 @@
 			"s ",
 	);
 
-	setInterval(() => (now = Date.now()), 500);
+	setInterval(() => (now = Date.now()), 250);
 </script>
 
 <header>
-	<span>ACT Monthly 2025-01: Contested Territory</span>
+	<span>ACT Monthly 2025-04: Contested Territory</span>
 	<span
 		>{timeUntilEnd > 0
 			? "Event ends in: " + timeUntilEndString
@@ -35,10 +35,26 @@
 {@render children()}
 
 <footer>
-	<div id="light" style={`width:${(totals[0] / 81) * 100}%`}>{totals[0]}</div>
-	<div id="neutral">{totals[2]}</div>
-	<div id="conflict" style={`width:${(totals[1] / 81) * 100}%`}>
+	<div
+		id="light"
+		class:winning={totals[0] > totals[1]}
+		class:losing={totals[0] < totals[1] - 4}
+		style={`width:${(totals[0] / 81) * 100}%`}
+	>
+		<span>LIGHT</span>
+		{totals[0]}
+	</div>
+	<div id="neutral" class:nodisplay={totals[2] === 0}>
+		{totals[2]} <span>left</span>
+	</div>
+	<div
+		id="conflict"
+		class:winning={totals[1] > totals[0]}
+		class:losing={totals[1] < totals[0] - 4}
+		style={`width:${(totals[1] / 81) * 100}%`}
+	>
 		{totals[1]}
+		<span>CONFLICT</span>
 	</div>
 </footer>
 
@@ -52,13 +68,13 @@
 		display: flex;
 		justify-content: space-between;
 		position: sticky;
-		padding: 0.5em;
+		padding: 0.25rem 0.5rem;
 		top: 0;
 		left: 0;
 		right: 0;
 		z-index: 99;
-
 		background: #fffc;
+		backdrop-filter: blur(12px);
 	}
 
 	footer {
@@ -69,28 +85,45 @@
 		left: 0;
 		right: 0;
 		background: #fffc;
+		opacity: 0.9;
 		z-index: 99;
 	}
 
 	footer > * {
 		color: white;
 		min-width: 2ch;
+		display: flex;
+		justify-content: space-between;
+		padding: 0.25rem 1ch;
 	}
 
 	#light {
 		background: var(--light);
 		text-align: right;
-		padding-right: 1ch;
 	}
 
 	#conflict {
 		background: var(--conflict);
-		padding-left: 1ch;
 	}
 
 	#neutral {
 		background: #444c;
 		text-align: center;
 		flex-grow: 1;
+		justify-content: center;
+		gap: 0.5ch;
+	}
+
+	.nodisplay {
+		display: none;
+	}
+
+	.winning {
+		font-weight: 600;
+		filter: brightness(1.1) saturate(1.1);
+	}
+
+	.losing {
+		filter: brightness(0.9) saturate(0.75);
 	}
 </style>
