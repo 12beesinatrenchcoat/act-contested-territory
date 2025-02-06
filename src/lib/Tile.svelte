@@ -1,4 +1,6 @@
 <script>
+	import { base } from "$app/paths";
+
 	let { tile, image, scoreDelta, control, index, open } = $props();
 </script>
 
@@ -19,7 +21,7 @@
 		onclick={() => open(index, tile)}
 	>
 		<p class="tile-title">{title} {difficulty}</p>
-		<img class={difficulty} src={"./images/" + image} alt={tile} />
+		<img class={difficulty} src={base + "/images/" + image} alt={tile} />
 		<p class="tile-score">{scoreDelta}</p>
 	</button>
 {/if}
