@@ -4,11 +4,21 @@
 		columns = undefined,
 		data,
 		scoreHighlighting = false,
+		minRows = 30,
 	} = $props();
 
 	if (!columns) {
 		columns = headers.map((/** @type {string} */ a) => a.toLowerCase());
 	}
+
+	const additionalRows =
+		data.length < minRows
+			? Array.from(
+					{ length: minRows - data.length },
+					(_, i) => i + data.length,
+				)
+			: [];
+	console.debug("additional rows", additionalRows);
 </script>
 
 <table>
@@ -39,6 +49,11 @@
 						{datum[column]}
 					</td>
 				{/each}
+			</tr>
+		{/each}
+		{#each additionalRows as row}
+			<tr>
+				<td>{row + 1}</td>
 			</tr>
 		{/each}
 	</tbody>

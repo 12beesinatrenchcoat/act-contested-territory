@@ -37,17 +37,21 @@
 					<div class="big-score">{selectedValues[4]}</div>
 				</div>
 
-				<LeaderboardTable
-					headers={["Player", "Score", "Weighted"]}
-					data={leaderboard[selectedName].light}
-					scoreHighlighting={true}
-				/>
+				{#if leaderboard[selectedName].light.length === 0 && leaderboard[selectedName].conflict.length === 0}
+					<p style="grid-column: span 2">Chart is unplayed!</p>
+				{:else}
+					<LeaderboardTable
+						headers={["Player", "Score"]}
+						data={leaderboard[selectedName].light}
+						scoreHighlighting={true}
+					/>
 
-				<LeaderboardTable
-					headers={["Player", "Score", "Weighted"]}
-					data={leaderboard[selectedName].conflict}
-					scoreHighlighting={true}
-				/>
+					<LeaderboardTable
+						headers={["Player", "Score"]}
+						data={leaderboard[selectedName].conflict}
+						scoreHighlighting={true}
+					/>
+				{/if}
 			</div>
 		{/if}
 
@@ -61,6 +65,7 @@
 <style>
 	dialog {
 		padding: 0 0.5rem 0 1rem;
+		min-width: 61.6vw;
 		max-width: 90vw;
 	}
 
@@ -75,8 +80,7 @@
 
 	#leaderboard-main > h1 {
 		grid-column: span 2;
-		min-width: 18ch;
-		max-width: 32ch;
+		max-width: 28ch;
 	}
 
 	#leaderboard-main div:has(.big-score) {
