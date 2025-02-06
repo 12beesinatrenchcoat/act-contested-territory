@@ -41,14 +41,14 @@
 <style>
 	:root {
 		--min-scale: 120px;
-		--conflict: #6335a1;
+		--conflict: #7441b6;
 		--light: #1b91d1;
 	}
 
 	main {
 		display: grid;
 		grid-template-columns: repeat(9, minmax(var(--min-scale), 1fr));
-		gap: 0.1em;
+		gap: 0.1rem;
 		padding: 4.5em;
 		overflow: auto;
 	}

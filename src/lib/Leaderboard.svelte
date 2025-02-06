@@ -75,6 +75,7 @@
 
 	#leaderboard-main > h1 {
 		grid-column: span 2;
+		min-width: 18ch;
 		max-width: 32ch;
 	}
 

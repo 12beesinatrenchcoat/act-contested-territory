@@ -3,11 +3,11 @@
 </script>
 
 {#if ["LIGHT", "CONFLICT", ""].includes(tile)}
-	<div id={"tile-" + index} class="tile unhoverable">
+	<div id={index} class={"tile base unhoverable " + tile.toLowerCase()}>
 		<p>{tile}</p>
 	</div>
 {:else if tile === "???"}
-	<div id={"tile-" + index} class="tile undiscovered">
+	<div id={index} class="tile undiscovered">
 		<p>{tile}</p>
 	</div>
 {:else}
@@ -35,13 +35,22 @@
 		padding: 0;
 	}
 
-	.tile > p {
+	p {
+		margin: 0;
 		position: absolute;
 		width: max-content;
 		display: none;
 		pointer-events: none;
 		filter: drop-shadow(1px 1px 1px #000) drop-shadow(0 0 3px #0004);
 		color: white;
+	}
+
+	.base p {
+		display: block;
+		z-index: 20;
+		font-size: 1.5rem;
+		color: #fffa;
+		filter: none;
 	}
 
 	.tile:not(.unhoverable):not(.undiscovered):hover {
@@ -53,6 +62,10 @@
 		cursor: pointer;
 	}
 
+	.tile:not(.unhoverable):not(.undiscovered):hover::after {
+		opacity: 0.2;
+	}
+
 	.tile:hover > p {
 		display: block;
 	}
@@ -62,7 +75,7 @@
 	}
 
 	.tile-title {
-		top: -2.25em;
+		top: -1.25em;
 	}
 
 	.tile-score {
@@ -70,11 +83,34 @@
 		font-family: "Exo", monospace;
 	}
 
-	.conflict {
-		border: 1ch solid var(--conflict);
+	.light {
+		border: 0.25rem solid var(--light);
 	}
 
-	.light {
-		border: 1ch solid var(--light);
+	.conflict {
+		border: 0.25rem solid var(--conflict);
+	}
+
+	.neutral {
+		border: 0.12rem solid #fff;
+	}
+
+	.light::after,
+	.conflict::after {
+		position: absolute;
+		content: "";
+		left: -0.1rem;
+		right: -0.1rem;
+		top: -0.1rem;
+		bottom: -0.1rem;
+		z-index: 1;
+		opacity: 0.5;
+	}
+
+	.light::after {
+		background: var(--light);
+	}
+	.conflict::after {
+		background: var(--conflict);
 	}
 </style>
