@@ -64,9 +64,41 @@
 
 <style>
 	dialog {
+		transition: opacity 0.25s;
 		padding: 0 0.5rem 0 1rem;
 		min-width: 61.6vw;
-		max-width: 90vw;
+		max-width: 96vw;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		dialog[open] {
+			animation: open 0.25s forwards;
+		}
+
+		dialog[open]::backdrop {
+			/* Can't animate this, so using box-shadow instead */
+			/* <3 https://stackoverflow.com/a/71764440 */
+			background: transparent;
+		}
+
+		@keyframes open {
+			from {
+				opacity: 0;
+				transform: scale(1.1);
+				box-shadow: 0 0 0 100vw #0000;
+			}
+			to {
+				opacity: 1;
+				transform: none;
+				box-shadow: 0 0 0 100vw #0006;
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion) {
+		dialog[open]::backdrop {
+			background: #0006;
+		}
 	}
 
 	#leaderboard {
@@ -81,6 +113,7 @@
 	#leaderboard-main > h1 {
 		grid-column: span 2;
 		max-width: 28ch;
+		margin: 0.5em 0 0.1em;
 	}
 
 	#leaderboard-main div:has(.big-score) {
@@ -93,6 +126,7 @@
 		font-size: 2em;
 		font-family: "Exo", monospace;
 		font-weight: bold;
+		text-shadow: 0 0 4px #fff;
 	}
 
 	.light .big-score {
@@ -107,7 +141,11 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin: 1em 0;
+		position: sticky;
+		padding: 1rem 0;
+		width: 100%;
+		bottom: 0rem;
+		background: linear-gradient(#fff0, #fff 50%);
 	}
 
 	footer > * {

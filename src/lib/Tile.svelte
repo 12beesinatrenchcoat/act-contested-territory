@@ -46,6 +46,12 @@
 		position: relative;
 	}
 
+	@media (prefers-reduced-motion: no-preference) {
+		.tile {
+			transition: all 0.15s;
+		}
+	}
+
 	img {
 		height: 100%;
 		width: 100%;
@@ -70,7 +76,7 @@
 		z-index: 2;
 	}
 
-	.tile:not(.unhoverable):not(.undiscovered):hover {
+	.tile:not(.unhoverable):hover {
 		transform-origin: 1 1;
 		transform: scale(1.15);
 		filter: brightness(1.02);
@@ -79,8 +85,9 @@
 		cursor: pointer;
 	}
 
-	.tile:not(.unhoverable):not(.undiscovered):hover::after {
-		opacity: 0.2;
+	.tile.unhoverable:hover,
+	.tile.undiscovered:hover {
+		cursor: default;
 	}
 
 	.tile:hover > p {
@@ -117,12 +124,18 @@
 	.conflict::after {
 		position: absolute;
 		content: "";
-		left: -0.1rem;
-		right: -0.1rem;
-		top: -0.1rem;
-		bottom: -0.1rem;
-		z-index: 1;
+		left: 0;
+		right: 0;
+		top: 0;
+		bottom: 0;
+		z-index: 0;
 		opacity: 0.5;
+	}
+
+	.light:hover::after,
+	.conflict:hover::after {
+		opacity: 0;
+		transition: opacity 0.15s;
 	}
 
 	.light,
