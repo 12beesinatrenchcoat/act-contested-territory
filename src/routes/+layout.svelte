@@ -1,9 +1,7 @@
 <script>
 	import "./app.css";
 	let { data, children } = $props();
-	const { map } = data;
-
-	const { totals } = map;
+	const { totals } = data;
 
 	let now = $state(Date.now());
 	let timeUntilEnd = $derived(1746144000000 - now);

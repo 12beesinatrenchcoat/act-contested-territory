@@ -1,11 +1,9 @@
 import { base } from '$app/paths';
 
 export const load = async ({ fetch }) => {
-	const map_res = await fetch(base + "/map");
-	const leaderboard_res = await fetch(base + "/leaderboard");
+	const data = await fetch(base + "/data")
+		.then(res => res.json());
 
-	const map = await map_res.json();
-	const leaderboard = await leaderboard_res.json();
-
-	return { map, leaderboard };
+	console.debug("fetched data", data);
+	return data;
 }

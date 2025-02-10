@@ -1,15 +1,5 @@
 <script>
-	let {
-		headers,
-		columns = undefined,
-		data,
-		scoreHighlighting = false,
-		minRows = 30,
-	} = $props();
-
-	if (!columns) {
-		columns = headers.map((/** @type {string} */ a) => a.toLowerCase());
-	}
+	let { data, scoreHighlighting = false, minRows = 30 } = $props();
 
 	const additionalRows =
 		data.length < minRows
@@ -18,44 +8,36 @@
 					(_, i) => i + data.length,
 				)
 			: [];
-	console.debug("additional rows", additionalRows);
 </script>
 
 <table>
 	<thead>
 		<tr>
 			<th>#</th>
-			{#each headers as header}
-				<th>{header}</th>
-			{/each}
+			<th>Player</th>
+			<th>Score</th>
 		</tr>
 	</thead>
 	<tbody>
 		{#each data as datum, i}
 			<tr>
 				<td>{i + 1}</td>
-				{#each columns as column}
-					<td
-						class:pm={scoreHighlighting &&
-							column === "score" &&
-							datum[column].startsWith("10'00")}
-						class:ex-plus={scoreHighlighting &&
-							column === "score" &&
-							datum[column].startsWith("09'9")}
-						class:ex={scoreHighlighting &&
-							column === "score" &&
-							datum[column].startsWith("09'8")}
-					>
-						{datum[column]}
-					</td>
-				{/each}
+				<td>{datum[0]}</td>
+				<td
+					class:pm={scoreHighlighting && datum[1].startsWith("10'00")}
+					class:ex-plus={scoreHighlighting &&
+						datum[1].startsWith("09'9")}
+					class:ex={scoreHighlighting && datum[1].startsWith("09'8")}
+				>
+					{datum[1]}
+				</td>
 			</tr>
 		{/each}
 		{#each additionalRows as row}
 			<tr>
 				<td>{row + 1}</td>
 				<!-- Blank cell so Safari draws the borders -->
-				{#each columns}
+				{#each [1, 2]}
 					<td></td>
 				{/each}
 			</tr>

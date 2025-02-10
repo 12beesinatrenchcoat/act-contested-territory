@@ -3,13 +3,11 @@
 	import Tile from "$lib/Tile.svelte";
 
 	const { data } = $props();
-	const { map, leaderboard } = data;
+	const { map, leaderboards } = data;
 
 	let selectedIndex = $state(-1);
 	let selectedName = $state("");
-	let selectedValues = $derived(
-		selectedIndex ? map.values[selectedIndex] : null,
-	);
+	let selectedValues = $derived(selectedIndex ? map[selectedIndex] : null);
 
 	const handleChange = (index = -1, tile = "") => {
 		selectedIndex = index;
@@ -18,7 +16,7 @@
 </script>
 
 <main id="grid">
-	{#each map.values as [tile, image, , , , scoreDelta, control], index}
+	{#each map as [tile, image, , , , scoreDelta, control], index}
 		<Tile
 			{tile}
 			{image}
@@ -33,7 +31,7 @@
 		{selectedIndex}
 		{selectedName}
 		{selectedValues}
-		{leaderboard}
+		{leaderboards}
 		close={handleChange}
 	/>
 </main>

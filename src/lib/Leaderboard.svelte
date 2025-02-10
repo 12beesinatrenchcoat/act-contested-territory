@@ -4,7 +4,7 @@
 	/** @type {HTMLDialogElement} */
 	let leaderboardDialog;
 
-	let { selectedIndex, selectedName, selectedValues, leaderboard, close } =
+	let { selectedIndex, selectedName, selectedValues, leaderboards, close } =
 		$props();
 
 	$effect(() => {
@@ -14,8 +14,6 @@
 		} else {
 			leaderboardDialog.close();
 		}
-
-		console.debug(selectedValues);
 	});
 </script>
 
@@ -37,18 +35,16 @@
 					<div class="big-score">{selectedValues[4]}</div>
 				</div>
 
-				{#if leaderboard[selectedName].light.length === 0 && leaderboard[selectedName].conflict.length === 0}
+				{#if leaderboards[selectedName][0].length === 0 && leaderboards[selectedName][1].length === 0}
 					<p style="grid-column: span 2">Chart is unplayed!</p>
 				{:else}
 					<LeaderboardTable
-						headers={["Player", "Score"]}
-						data={leaderboard[selectedName].light}
+						data={leaderboards[selectedName][0]}
 						scoreHighlighting={true}
 					/>
 
 					<LeaderboardTable
-						headers={["Player", "Score"]}
-						data={leaderboard[selectedName].conflict}
+						data={leaderboards[selectedName][1]}
 						scoreHighlighting={true}
 					/>
 				{/if}
