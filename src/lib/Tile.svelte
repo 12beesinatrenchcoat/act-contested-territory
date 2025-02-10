@@ -21,7 +21,13 @@
 		onclick={() => open(index, tile)}
 	>
 		<p class="tile-title">{title} {difficulty}</p>
-		<img class={difficulty} src={base + "/images/" + image} alt={tile} />
+		<img
+			class={difficulty}
+			src={base + "/images/" + image}
+			width="100"
+			height="100"
+			alt={tile}
+		/>
 		<p class="tile-score">{scoreDelta}</p>
 	</button>
 {/if}
@@ -29,16 +35,20 @@
 <style>
 	.tile {
 		aspect-ratio: 1;
+		width: 100%;
+		height: 100%;
+
 		appearance: none;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		filter: brightness(0.98);
 		padding: 0;
+		position: relative;
 	}
 
 	img {
 		height: 100%;
+		width: 100%;
 	}
 
 	p {
@@ -57,6 +67,7 @@
 		font-size: 1.5rem;
 		color: #fffa;
 		filter: none;
+		z-index: 2;
 	}
 
 	.tile:not(.unhoverable):not(.undiscovered):hover {
@@ -74,6 +85,7 @@
 
 	.tile:hover > p {
 		display: block;
+		z-index: 100;
 	}
 
 	.tile.undiscovered {
@@ -113,9 +125,12 @@
 		opacity: 0.5;
 	}
 
+	.light,
 	.light::after {
 		background: var(--light);
 	}
+
+	.conflict,
 	.conflict::after {
 		background: var(--conflict);
 	}

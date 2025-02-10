@@ -54,6 +54,10 @@
 		{#each additionalRows as row}
 			<tr>
 				<td>{row + 1}</td>
+				<!-- Blank cell so Safari draws the borders -->
+				{#each columns}
+					<td></td>
+				{/each}
 			</tr>
 		{/each}
 	</tbody>
