@@ -1,6 +1,9 @@
-<script>
-	import { base } from "$app/paths";
+<script lang="ts">
+	import { Image } from "@unpic/svelte";
 	import formatScore from "$lib/formatScore";
+
+	const options = { cloudflare: { domain: "assets.glasseater.moe" } };
+	const operations = { cloudflare: { quality: 65 } };
 
 	let { tile, image, scoreDelta, control, index, open } = $props();
 </script>
@@ -22,12 +25,13 @@
 		onclick={() => open(index, tile)}
 	>
 		<p class="tile-title">{title} {difficulty}</p>
-		<img
-			class={difficulty}
-			src={base + "/images/" + image}
-			width="100"
-			height="100"
+		<Image
+			src={image}
 			alt={tile}
+			aspectRatio="1"
+			fallback="cloudflare"
+			{options}
+			{operations}
 		/>
 		<p class="tile-score">{formatScore(scoreDelta, true)}</p>
 	</button>
@@ -51,11 +55,6 @@
 		.tile {
 			transition: all 0.15s;
 		}
-	}
-
-	img {
-		height: 100%;
-		width: 100%;
 	}
 
 	p {
