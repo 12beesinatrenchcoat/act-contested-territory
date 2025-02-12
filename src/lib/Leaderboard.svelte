@@ -1,12 +1,22 @@
-<script>
+<script lang="ts">
 	import LeaderboardTable from "./LeaderboardTable.svelte";
 	import formatScore from "$lib/formatScore";
 
-	/** @type {HTMLDialogElement} */
-	let leaderboardDialog;
+	let leaderboardDialog: HTMLDialogElement;
 
 	let { selectedIndex, selectedName, selectedValues, leaderboards, close } =
 		$props();
+
+	const bigScoreWeight = (teamScore: number, opponentScore: number) => {
+		if (teamScore > opponentScore) {
+			return (
+				500 +
+				Math.min((teamScore - opponentScore) / 25_000_000, 1) * 250
+			);
+		} else {
+			return 400;
+		}
+	};
 
 	$effect(() => {
 		if (selectedName) {
@@ -28,14 +38,28 @@
 
 				<div class="light">
 					<h2>Light</h2>
-					<div class="big-score">
+					<div
+						class="big-score"
+						style={"font-weight:" +
+							bigScoreWeight(
+								selectedValues[2],
+								selectedValues[3],
+							)}
+					>
 						{formatScore(selectedValues[2])}
 					</div>
 				</div>
 
 				<div class="conflict">
 					<h2>Conflict</h2>
-					<div class="big-score">
+					<div
+						class="big-score"
+						style={"font-weight:" +
+							bigScoreWeight(
+								selectedValues[3],
+								selectedValues[2],
+							)}
+					>
 						{formatScore(selectedValues[3])}
 					</div>
 				</div>
@@ -126,7 +150,7 @@
 	.big-score {
 		font-size: 2em;
 		font-family: "Exo", monospace;
-		font-weight: bold;
+		font-weight: attr(--data-weight, 400);
 		text-shadow: 0 0 4px #fff;
 	}
 
