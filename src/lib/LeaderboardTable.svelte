@@ -16,7 +16,7 @@
 		<tr>
 			<th>#</th>
 			<th>Player</th>
-			<th>Score</th>
+			<th style="width: 10.5ch;">Score</th>
 		</tr>
 	</thead>
 	<tbody>
@@ -28,6 +28,7 @@
 					class:pm={scoreHighlighting && datum[1] >= 10_000_000}
 					class:ex-plus={scoreHighlighting && datum[1] >= 9_900_000}
 					class:ex={scoreHighlighting && datum[1] >= 9_800_000}
+					class="scores"
 				>
 					{formatScore(datum[1])}
 				</td>
@@ -63,6 +64,12 @@
 	th,
 	td {
 		padding: 0.1rem 0.5ch;
+	}
+
+	th:first-child,
+	td:first-child {
+		width: 2.6ch;
+		text-align: right;
 	}
 
 	.pm {

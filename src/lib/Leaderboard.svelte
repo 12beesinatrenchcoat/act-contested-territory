@@ -91,7 +91,8 @@
 	dialog {
 		transition: opacity 0.25s;
 		padding: 0 0.5rem 0 1rem;
-		width: 36rem;
+		min-width: 50vw;
+		width: max-content;
 		max-width: 96vw;
 	}
 
@@ -132,7 +133,7 @@
 
 	#leaderboard-main {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	#leaderboard-main > h1 {
