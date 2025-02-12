@@ -27,92 +27,104 @@ const batchURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
 	+ "&valueRenderOption=UNFORMATTED_VALUE"
 	+ "&prettyPrint=false"
 
-const mapPromise = client.request({ url: mapURL });
-const batchPromise = client.request({ url: batchURL });
+export async function GET({ setHeaders }) {
+	const mapPromise = client.request({ url: mapURL });
+	const batchPromise = client.request({ url: batchURL });
 
-/** @type {string} */
-let date = "";
+	/** @type {string} */
+	let date = "";
 
-/** @type {[string][]} */
-let map = [];
+	/** @type {[string][]} */
+	let map = [];
 
-/** @type {[number, number, number]} */
-let totals = [-1, -1, -1];
+	/** @type {[number, number, number]} */
+	let totals = [-1, -1, -1];
 
-/** @type {Object<string, [[string, string][], [string, string][]]>}*/
-const leaderboards = {};
+	/** @type {Object<string, [[string, string][], [string, string][]]>}*/
+	const leaderboards = {};
 
-await Promise.all([mapPromise, batchPromise])
-	.then(responses => {
-		const [mapRes, batchRes] = responses;
-		const { valueRanges } = batchRes.data;
+	await Promise.all([mapPromise, batchPromise])
+		.then(responses => {
+			const [mapRes, batchRes] = responses;
+			const { valueRanges } = batchRes.data;
 
-		date = batchRes.headers.date;
+			console.debug(mapRes, batchRes);
 
-		map = mapRes.data.values.map((
-			/** @type {[string, string|null, string|boolean, string, string, string, string]} */ arr,
-			/** @type {number} */ i
-		) => {
-			if (arr[1] === "null") {
-				arr[1] = null;
-			}
+			date = batchRes.headers.date;
 
-			if (arr[2] === "FALSE") {
-				arr[0] = "???";
-				arr[1] = null;
-			}
-
-			// Name, image, light, conflict, delta, control; discovered is ignored
-			return [arr[0], arr[1], arr[3], arr[4], arr[5], arr[6]];
-		});
-
-		totals = valueRanges[0].values[0].map((/** @type {string} */ val) => {
-			return Number(val);
-		});
-
-		const lightScores = valueRanges[1].values;
-		const conflictScores = valueRanges[2].values;
-
-		for (let i = 0; i < lightScores.length; i += 2) {
-			const songName = lightScores[i][0];
-
-			if (songName === "") {
-				continue;
-			}
-
-			/** @type {[string, string][]} */
-			const lightBoard = []
-			/** @type {[string, string][]} */
-			const conflictBoard = [];
-
-			for (let j = 2; j < 32; j++) {
-				const lightPlayer = lightScores[i][j];
-				const lightScore = lightScores[i + 1][j];
-				const conflictPlayer = conflictScores[i][j];
-				const conflictScore = conflictScores[i + 1][j];
-
-				if (lightPlayer && lightScore) {
-					lightBoard.push([lightPlayer, lightScore]
-					);
+			map = mapRes.data.values.map((
+			/** @type {[string, string|null, string|boolean, number, number, number, string]} */ arr,
+			) => {
+				if (arr[1] === "null") {
+					arr[1] = null;
 				}
 
-				if (conflictPlayer && conflictScore) {
-					conflictBoard.push([conflictPlayer, conflictScore]
-					);
+				if (arr[2] === "FALSE") {
+					arr[0] = "???";
+					arr[1] = null;
 				}
+
+				if (arr[0] === "") {
+					arr[3] = -1;
+					arr[4] = -1;
+					arr[5] = 0;
+				}
+
+
+
+				// 0: name, 1: image, 3: light, 4: conflict, 5: delta, 6: control; discovered is ignored
+				return [arr[0], arr[1], arr[3], arr[4], arr[5], arr[6]];
+			});
+
+			totals = valueRanges[0].values[0].map((/** @type {string} */ val) => {
+				return Number(val);
+			});
+
+			const lightScores = valueRanges[1].values;
+			const conflictScores = valueRanges[2].values;
+
+			for (let i = 0; i < lightScores.length; i += 2) {
+				const songName = lightScores[i][0];
+
+				if (songName === "") {
+					continue;
+				}
+
+				/** @type {[string, string][]} */
+				const lightBoard = []
+				/** @type {[string, string][]} */
+				const conflictBoard = [];
+
+				for (let j = 2; j < 32; j++) {
+					const lightPlayer = lightScores[i][j];
+					const lightScore = lightScores[i + 1][j];
+					const conflictPlayer = conflictScores[i][j];
+					const conflictScore = conflictScores[i + 1][j];
+
+					if (lightPlayer && lightScore) {
+						lightBoard.push([lightPlayer, lightScore]
+						);
+					}
+
+					if (conflictPlayer && conflictScore) {
+						conflictBoard.push([conflictPlayer, conflictScore]
+						);
+					}
+				}
+
+				leaderboards[songName] = [
+					lightBoard,
+					conflictBoard,
+				];
+
 			}
 
-			leaderboards[songName] = [
-				lightBoard,
-				conflictBoard,
-			];
+		});
 
-		}
-
+	setHeaders({
+		"cache-control": "public, max-age=60"
 	})
 
-
-export function GET() {
 	return json({
 		date,
 		map,

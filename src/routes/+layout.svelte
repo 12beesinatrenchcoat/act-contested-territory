@@ -28,7 +28,7 @@
 		const interval = setInterval(() => {
 			console.log("fetching new data");
 			invalidate(base + "/data");
-		}, 60000 * 5);
+		}, 90000);
 
 		return () => clearInterval(interval);
 	});
