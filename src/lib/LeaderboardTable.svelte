@@ -72,7 +72,7 @@
 
 	.ex-plus {
 		color: blueviolet;
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	.ex {

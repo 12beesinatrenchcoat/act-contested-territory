@@ -124,7 +124,7 @@
 	}
 
 	.winning {
-		font-weight: 600;
+		font-weight: 700;
 		filter: brightness(1.1) saturate(1.1);
 	}
 
