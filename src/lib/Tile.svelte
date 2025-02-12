@@ -71,16 +71,15 @@
 		display: block;
 		z-index: 20;
 		font-size: 1.5rem;
-		color: #fffa;
+		color: #fff;
 		filter: none;
 		z-index: 2;
 	}
 
 	.tile:not(.unhoverable):hover {
-		transform-origin: 1 1;
 		transform: scale(1.15);
-		filter: brightness(1.02);
-		box-shadow: 0 0 8ch 2ch #0006;
+		filter: brightness(1.05);
+		box-shadow: 0 0 8ch 1ch #0006;
 		z-index: 1;
 		cursor: pointer;
 	}
@@ -93,6 +92,7 @@
 	.tile:hover > p {
 		display: block;
 		z-index: 100;
+		user-select: none;
 	}
 
 	.tile.undiscovered {
@@ -109,19 +109,22 @@
 	}
 
 	.light {
-		border: 0.25rem solid var(--light);
+		border: 0.25rem solid var(--light-1);
 	}
 
 	.conflict {
-		border: 0.25rem solid var(--conflict);
+		border: 0.25rem solid var(--conflict-1);
 	}
 
 	.neutral {
-		border: 0.12rem solid #fff;
+		border: 0.12rem solid grey;
 	}
 
+	.light::before,
 	.light::after,
+	.conflict::before,
 	.conflict::after {
+		display: flex;
 		position: absolute;
 		content: "";
 		left: 0;
@@ -129,22 +132,47 @@
 		top: 0;
 		bottom: 0;
 		z-index: 0;
-		opacity: 0.5;
 	}
 
+	.light:hover::before,
 	.light:hover::after,
+	.conflict:hover::before,
 	.conflict:hover::after {
 		opacity: 0;
 		transition: opacity 0.15s;
 	}
 
 	.light,
-	.light::after {
-		background: var(--light);
+	.light::before {
+		background: var(--light-2);
 	}
 
 	.conflict,
+	.conflict::before {
+		background: var(--conflict-2);
+	}
+
+	.light::before,
+	.conflict::before {
+		opacity: 0.616;
+	}
+
+	.light::after,
 	.conflict::after {
-		background: var(--conflict);
+		font-weight: 700;
+		color: #fffd;
+	}
+
+	.light:not(.base)::after {
+		margin-left: 0.25ch;
+		content: "LIGHT";
+		text-align: left;
+	}
+
+	.conflict:not(.base)::after {
+		margin-right: 0.25ch;
+		content: "CONFLICT";
+		justify-content: end;
+		align-items: end;
 	}
 </style>

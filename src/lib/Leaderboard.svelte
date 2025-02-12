@@ -62,7 +62,7 @@
 	dialog {
 		transition: opacity 0.25s;
 		padding: 0 0.5rem 0 1rem;
-		min-width: 61.6vw;
+		width: 36rem;
 		max-width: 96vw;
 	}
 
@@ -109,7 +109,7 @@
 	#leaderboard-main > h1 {
 		grid-column: span 2;
 		max-width: 28ch;
-		margin: 0.5em 0 0.1em;
+		margin: 0.5em 1ch 0.1em 0;
 	}
 
 	#leaderboard-main div:has(.big-score) {
@@ -126,11 +126,11 @@
 	}
 
 	.light .big-score {
-		color: var(--light);
+		color: var(--light-2);
 	}
 
 	.conflict .big-score {
-		color: var(--conflict);
+		color: var(--conflict-2);
 	}
 
 	footer {

@@ -1,13 +1,22 @@
 @import url("./reset.css");
 
-dialog {
-	margin: auto;
-	box-sizing: border-box;
+:root {
+	--conflict-1: #7373CF;
+	--conflict-2: #7950b3;
+	--conflict-3: #4f255d;
+
+	--light-1: #3DB9E6;
+	--light-2: #209bdd;
+	--light-3: #092C75;
+
+	--fg-1: black;
+	--bg-1: lightgrey;
+	--bg-2: #fffc;
 }
 
 body {
 	margin: 0;
-	background: lightgrey;
+	background: var(--bg);
 	font-family: "Titillium Web", sans-serif;
 	font-size: clamp(12px, 10.154px + 0.513vw, 20px);
 }

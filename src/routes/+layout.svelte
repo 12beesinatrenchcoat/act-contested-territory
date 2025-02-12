@@ -57,11 +57,6 @@
 </footer>
 
 <style>
-	:root {
-		--conflict: #6335a1;
-		--light: #1b91d1;
-	}
-
 	header {
 		display: flex;
 		justify-content: space-between;
@@ -71,7 +66,7 @@
 		left: 0;
 		right: 0;
 		z-index: 99;
-		background: #fffc;
+		background: var(--bg-2);
 		backdrop-filter: blur(12px);
 	}
 
@@ -82,8 +77,7 @@
 		bottom: 0;
 		left: 0;
 		right: 0;
-		background: #fffc;
-		opacity: 0.9;
+		background: var(--bg-2);
 		z-index: 99;
 	}
 
@@ -96,12 +90,12 @@
 	}
 
 	#light {
-		background: var(--light);
+		background: var(--light-2);
 		text-align: right;
 	}
 
 	#conflict {
-		background: var(--conflict);
+		background: var(--conflict-2);
 	}
 
 	#neutral {
@@ -122,6 +116,6 @@
 	}
 
 	.losing {
-		filter: brightness(0.9) saturate(0.75);
+		filter: saturate(0.7);
 	}
 </style>
