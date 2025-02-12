@@ -1,5 +1,9 @@
 <script>
+	import { invalidate } from "$app/navigation";
+	import { onMount } from "svelte";
 	import "./app.css";
+	import { base } from "$app/paths";
+
 	let { data, children } = $props();
 	const { totals } = data;
 
@@ -19,6 +23,15 @@
 	);
 
 	setInterval(() => (now = Date.now()), 250);
+
+	onMount(() => {
+		const interval = setInterval(() => {
+			console.log("fetching new data");
+			invalidate(base + "/data");
+		}, 60000 * 5);
+
+		return () => clearInterval(interval);
+	});
 </script>
 
 <header>
