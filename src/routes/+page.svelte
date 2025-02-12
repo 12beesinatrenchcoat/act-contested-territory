@@ -16,7 +16,7 @@
 </script>
 
 <main id="grid">
-	{#each map as [tile, image, , , , scoreDelta, control], index}
+	{#each map as [tile, image, , , scoreDelta, control], index}
 		<Tile
 			{tile}
 			{image}

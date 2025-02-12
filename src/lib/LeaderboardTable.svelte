@@ -1,4 +1,5 @@
 <script>
+	import formatScore from "$lib/formatScore";
 	let { data, scoreHighlighting = false, minRows = 30 } = $props();
 
 	const additionalRows =
@@ -24,12 +25,11 @@
 				<td>{i + 1}</td>
 				<td>{datum[0]}</td>
 				<td
-					class:pm={scoreHighlighting && datum[1].startsWith("10'00")}
-					class:ex-plus={scoreHighlighting &&
-						datum[1].startsWith("09'9")}
-					class:ex={scoreHighlighting && datum[1].startsWith("09'8")}
+					class:pm={scoreHighlighting && datum[1] >= 10_000_000}
+					class:ex-plus={scoreHighlighting && datum[1] >= 9_900_000}
+					class:ex={scoreHighlighting && datum[1] >= 9_800_000}
 				>
-					{datum[1]}
+					{formatScore(datum[1])}
 				</td>
 			</tr>
 		{/each}

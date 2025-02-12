@@ -1,5 +1,6 @@
 <script>
 	import { base } from "$app/paths";
+	import formatScore from "$lib/formatScore";
 
 	let { tile, image, scoreDelta, control, index, open } = $props();
 </script>
@@ -28,7 +29,7 @@
 			height="100"
 			alt={tile}
 		/>
-		<p class="tile-score">{scoreDelta}</p>
+		<p class="tile-score">{formatScore(scoreDelta, true)}</p>
 	</button>
 {/if}
 

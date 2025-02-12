@@ -1,5 +1,6 @@
 <script>
 	import LeaderboardTable from "./LeaderboardTable.svelte";
+	import formatScore from "$lib/formatScore";
 
 	/** @type {HTMLDialogElement} */
 	let leaderboardDialog;
@@ -27,12 +28,16 @@
 
 				<div class="light">
 					<h2>Light</h2>
-					<div class="big-score">{selectedValues[3]}</div>
+					<div class="big-score">
+						{formatScore(selectedValues[2])}
+					</div>
 				</div>
 
 				<div class="conflict">
 					<h2>Conflict</h2>
-					<div class="big-score">{selectedValues[4]}</div>
+					<div class="big-score">
+						{formatScore(selectedValues[3])}
+					</div>
 				</div>
 
 				{#if leaderboards[selectedName][0].length === 0 && leaderboards[selectedName][1].length === 0}

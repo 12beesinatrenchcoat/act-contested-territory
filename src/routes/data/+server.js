@@ -8,24 +8,30 @@ const client = auth.fromJSON(keys);
 // @ts-ignore
 client.scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 
-// The tilemap
-const mapURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
-	+ "/values/_data!A2:G82?majorDimension=ROWS";
-// Additional data (total tiles)
-const totalsURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
-	+ "/values/_data2!B1:B3?majorDimension=COLUMNS";
+const BASE_URL = "https://sheets.googleapis.com/v4/spreadsheets/"
 
-// Scores
-const lightScoresURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
-	+ "/values/_scores_light!R1C2:R33C159?majorDimension=COLUMNS";
+// The map
+const mapURL = BASE_URL + SHEET_ID
+	+ "/values/_data!A2:G82"
+	+ "?majorDimension=ROWS"
+	+ "&valueRenderOption=UNFORMATTED_VALUE"
+	+ "&prettyPrint=false";
 
-const conflictScoresURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
-	+ "/values/_scores_conflict!R1C2:R33C159?majorDimension=COLUMNS";
+// Additional data and scores
+// Map is separate as it uses majorDimension=ROWS
+const batchURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
+	+ "/values:batchGet?majorDimension=COLUMNS"
+	+ "&ranges=_data2!B1:B3"
+	+ "&ranges=_scores_light!R1C2:R33C159"
+	+ "&ranges=_scores_conflict!R1C2:R33C159"
+	+ "&valueRenderOption=UNFORMATTED_VALUE"
+	+ "&prettyPrint=false"
 
 const mapPromise = client.request({ url: mapURL });
-const totalsPromise = client.request({ url: totalsURL });
-const lightScoresPromise = client.request({ url: lightScoresURL });
-const conflictScoresPromise = client.request({ url: conflictScoresURL });
+const batchPromise = client.request({ url: batchURL });
+
+/** @type {string} */
+let date = "";
 
 /** @type {[string][]} */
 let map = [];
@@ -36,24 +42,36 @@ let totals = [-1, -1, -1];
 /** @type {Object<string, [[string, string][], [string, string][]]>}*/
 const leaderboards = {};
 
-await Promise.all([mapPromise, totalsPromise, lightScoresPromise, conflictScoresPromise])
+await Promise.all([mapPromise, batchPromise])
 	.then(responses => {
-		const [valuesRes, totalsRes] = responses;
+		const [mapRes, batchRes] = responses;
+		const { valueRanges } = batchRes.data;
 
-		map = valuesRes.data.values.map((/** @type {(string|null)[]} */ arr) => {
+		date = batchRes.headers.date;
+
+		map = mapRes.data.values.map((
+			/** @type {[string, string|null, string|boolean, string, string, string, string]} */ arr,
+			/** @type {number} */ i
+		) => {
+			if (arr[1] === "null") {
+				arr[1] = null;
+			}
+
 			if (arr[2] === "FALSE") {
 				arr[0] = "???";
 				arr[1] = null;
 			}
-			return arr;
+
+			// Name, image, light, conflict, delta, control; discovered is ignored
+			return [arr[0], arr[1], arr[3], arr[4], arr[5], arr[6]];
 		});
 
-		totals = totalsRes.data.values[0].map((/** @type {string} */ val) => {
+		totals = valueRanges[0].values[0].map((/** @type {string} */ val) => {
 			return Number(val);
 		});
 
-		const lightScores = responses[2].data.values;
-		const conflictScores = responses[3].data.values;
+		const lightScores = valueRanges[1].values;
+		const conflictScores = valueRanges[2].values;
 
 		for (let i = 0; i < lightScores.length; i += 2) {
 			const songName = lightScores[i][0];
@@ -79,7 +97,7 @@ await Promise.all([mapPromise, totalsPromise, lightScoresPromise, conflictScores
 				}
 
 				if (conflictPlayer && conflictScore) {
-					conflictBoard.push([lightPlayer, lightScore]
+					conflictBoard.push([conflictPlayer, conflictScore]
 					);
 				}
 			}
@@ -96,7 +114,7 @@ await Promise.all([mapPromise, totalsPromise, lightScoresPromise, conflictScores
 
 export function GET() {
 	return json({
-		time: Date.now(),
+		date,
 		map,
 		totals,
 		leaderboards,
