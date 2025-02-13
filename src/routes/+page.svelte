@@ -3,7 +3,7 @@
 	import Tile from "$lib/Tile.svelte";
 
 	const { data } = $props();
-	const { map, leaderboards } = data;
+	const { totals, map, leaderboards } = data;
 
 	let selectedIndex = $state(-1);
 	let selectedName = $state("");
@@ -13,7 +13,25 @@
 		selectedIndex = index;
 		selectedName = tile;
 	};
+
+	const description =
+		"In a desperate conflict with a ruthless enemy…\nA monthly event for the Arcaea Community Tournaments Discord server. Not affiliated with lowiro.";
 </script>
+
+<svelte:head>
+	<title>
+		ACT Contested Territory - Light {totals[0]} : {totals[1]} Conflict
+	</title>
+
+	<meta name="description" content={description} />
+	<meta property="og:title" content="Monthly 2025-04: Contested Territory" />
+	<meta property="og:description" content={description} />
+	<meta property="og:site_name" content="Arcaea Community Tournaments" />
+	<meta
+		property="og:image"
+		content="https://act.glasseater.moe/contested-territory/icon.svg"
+	/>
+</svelte:head>
 
 <main id="grid">
 	{#each map as [tile, image, , , scoreDelta, control], index}
