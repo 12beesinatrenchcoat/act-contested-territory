@@ -53,7 +53,7 @@
 	}
 
 	thead {
-		border: 1px solid black;
+		border: 1px solid var(--fg-1);
 	}
 
 	tr {

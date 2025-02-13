@@ -90,10 +90,13 @@
 <style>
 	dialog {
 		transition: opacity 0.25s;
-		padding: 0 0.5rem 0 1rem;
+		padding: 0 1rem;
 		min-width: 50vw;
 		width: max-content;
 		max-width: 96vw;
+
+		background: var(--bg-1);
+		color: var(--fg-1);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -145,14 +148,16 @@
 	#leaderboard-main div:has(.big-score) {
 		position: sticky;
 		top: 0;
-		background: linear-gradient(#fff 50%, #fff0);
+		width: 100%;
+		background: linear-gradient(var(--bg-1) 50%, #fff0);
 	}
 
 	.big-score {
 		font-size: 2em;
 		font-family: "Exo", monospace;
 		font-weight: attr(--data-weight, 400);
-		text-shadow: 0 0 4px #fff;
+		text-shadow: 0 0 8px var(--bg-1);
+		margin: 0 1rem 0 0;
 	}
 
 	.light .big-score {
@@ -171,7 +176,7 @@
 		padding: 1rem 0;
 		width: 100%;
 		bottom: 0rem;
-		background: linear-gradient(#fff0, #fff 50%);
+		background: linear-gradient(#fff0, var(--bg-1) 50%);
 	}
 
 	footer > * {

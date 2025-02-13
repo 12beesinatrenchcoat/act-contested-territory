@@ -96,7 +96,13 @@
 	}
 
 	.tile.undiscovered {
-		background: darkgrey;
+		background: var(--bg-3);
+		border: 2px dashed var(--fg-2);
+
+		& > p {
+			color: var(--fg-2);
+			filter: none;
+		}
 	}
 
 	.tile-title {
@@ -150,6 +156,18 @@
 	.conflict,
 	.conflict::before {
 		background: var(--conflict-2);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.light,
+		.light::before {
+			background: var(--light-3);
+		}
+
+		.conflict,
+		.conflict::before {
+			background: var(--conflict-3);
+		}
 	}
 
 	.light::before,
