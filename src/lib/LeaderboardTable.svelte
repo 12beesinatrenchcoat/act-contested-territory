@@ -26,8 +26,12 @@
 				<td>{datum[0]}</td>
 				<td
 					class:pm={scoreHighlighting && datum[1] >= 10_000_000}
-					class:ex-plus={scoreHighlighting && datum[1] >= 9_900_000}
-					class:ex={scoreHighlighting && datum[1] >= 9_800_000}
+					class:ex-plus={scoreHighlighting &&
+						datum[1] >= 9_900_000 &&
+						datum[1] < 10_000_000}
+					class:ex={scoreHighlighting &&
+						datum[1] >= 9_800_000 &&
+						datum[1] < 9_900_000}
 					class="scores"
 				>
 					{formatScore(datum[1])}
@@ -73,7 +77,7 @@
 	}
 
 	.pm {
-		color: cornflowerblue;
+		color: dodgerblue;
 		font-weight: 700;
 	}
 
