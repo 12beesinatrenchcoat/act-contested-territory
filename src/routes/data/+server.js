@@ -48,8 +48,6 @@ export async function GET({ setHeaders }) {
 			const [mapRes, batchRes] = responses;
 			const { valueRanges } = batchRes.data;
 
-			console.debug(mapRes, batchRes);
-
 			date = batchRes.headers.date;
 
 			map = mapRes.data.values.map((
@@ -59,7 +57,8 @@ export async function GET({ setHeaders }) {
 					arr[1] = null;
 				}
 
-				if (arr[2] === "FALSE") {
+				// Hide undiscovered tiles
+				if (arr[2] === false) {
 					arr[0] = "???";
 					arr[1] = null;
 				}
