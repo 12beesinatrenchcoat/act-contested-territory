@@ -1,6 +1,11 @@
 <script>
+	import { onMount } from "svelte";
+	import { invalidate } from "$app/navigation";
+	import { base } from "$app/paths";
+
 	import Leaderboard from "$lib/Leaderboard.svelte";
 	import Tile from "$lib/Tile.svelte";
+	import Footer from "$lib/Footer.svelte";
 
 	const { data } = $props();
 	const { totals, map, leaderboards } = data;
@@ -14,11 +19,36 @@
 		selectedName = tile;
 	};
 
+	onMount(() => {
+		const interval = setInterval(() => {
+			console.log("fetching new data");
+			invalidate(base + "/api/data");
+		}, 90000);
+
+		return () => clearInterval(interval);
+	});
+
 	const description =
 		"In a desperate conflict with a ruthless enemy…\nA monthly event for the Arcaea Community Tournaments Discord server. Not affiliated with lowiro.";
 </script>
 
 <svelte:head>
+	<!-- Ensure url has a trailing slash. <3 https://github.com/pixelastic/ensure-url-trailing-slash -->
+	<script>
+		(function () {
+			const {
+				protocol: n,
+				host: o,
+				pathname: t,
+				search: a,
+				hash: h,
+			} = window.location;
+			t.endsWith("/") ||
+				t.endsWith(".html") ||
+				window.location.replace(`${n}//${o}${t}/${a}${h}`);
+		})();
+	</script>
+
 	<title>
 		ACT Contested Territory - Light {totals[0]} : {totals[1]} Conflict
 	</title>
@@ -53,6 +83,8 @@
 		close={handleChange}
 	/>
 </main>
+
+<Footer {totals} />
 
 <style>
 	:root {
