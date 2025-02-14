@@ -1,38 +1,37 @@
-# sv
+# Monthly 2025-05: Contested Territory
+<img alt="Contested Territory icon" src="/static/icon.svg" height="128" align="right">
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+> In a desperate conflict with a ruthless enemy…
 
-## Creating a project
+Made for Arcaea Community Tournaments[^act].<br>
+The live version can be found @ https://act.glasseater.moe/contested-territory/.
 
-If you're seeing this, you've probably already done this step. Congrats!
+> [!NOTE]
+> Arcaea Community Tournaments, this project, and myself, are neither affiliated or endorsed by lowiro. Arcaea belongs to lowiro and can be found @ https://arcaea.lowiro.com.
 
-```bash
-# create a new project in the current directory
-npx sv create
+> [!WARNING]
+> This README is still a work-in-progress! Expect missing (and perhaps nonsensical) information.
 
-# create a new project in my-app
-npx sv create my-app
+# Setup
+Netlify, SvelteKit, and the Google Sheets API[^1]. (Ew.)
+
+```js
+/* TODO: Provide a template spreadsheet. */
 ```
 
-## Developing
+The Google Sheets API authenticates with service account JSON. 
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+The `.env` structure is:
+```env
+SHEET_ID=[spreadsheet id here]
+CREDS=[full acccount json here... yes it's messy]
 ```
 
-## Building
 
-To create a production version of your app:
+Site hosted on Netlify, assets hosted on Cloudflare R2.
 
-```bash
-npm run build
-```
+# License
+Currently unlicensed, check back later.
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+[^act]: We do Arcaea challenges and Arcaea tournaments. Check a look, maybe? https://discord.gg/AWpMV67ud6
+[^1]: Yes, the backend is all Google Sheets. I didn't want to learn SQL. The sanity I lost from trying to figure out authentication made me regret that.
