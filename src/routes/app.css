@@ -1,17 +1,25 @@
 @import url("./reset.css");
 
 :root {
-	--conflict-1: #7373CF;
-	--conflict-2: #7950b3;
-	--conflict-3: #4f255d;
+	--conflict-1: #ae90fb;
+	--conflict-2: #9168cd;
+	--conflict-3: #421173;
 
-	--light-1: #3DB9E6;
+	--light-1: #17b6f8;
 	--light-2: #209bdd;
-	--light-3: #092C75;
+	--light-3: #122c6f;
+
+
+	--blue: var(--light-2);
+	--purple: var(--conflict-2);
+	--green: #3fc272;
+	--red: #d92f00;
 
 	--fg-1: black;
 	--fg-2: #222;
 	--fg-3: #444;
+
+	--bg-0: #fff;
 	--bg-1: lightgrey;
 	--bg-2: #dddc;
 	--bg-3: #aaab
@@ -21,6 +29,9 @@
 	:root {
 		--fg-1: #fff;
 		--fg-2: #ddd;
+		--fg-3: #ccc;
+
+		--bg-0: #000;
 		--bg-1: #222;
 		--bg-2: #444c;
 		--bg-3: #777a
@@ -35,12 +46,21 @@ body {
 	font-size: clamp(12px, 10.154px + 0.513vw, 20px);
 }
 
+article {
+	max-width: 96ch;
+	margin: 2em;
+}
+
 h1 {
 	font-size: 2.25rem;
 }
 
 h2 {
 	font-size: 1.5rem;
+}
+
+a {
+	color: inherit;
 }
 
 @media (prefers-reduced-motion) {

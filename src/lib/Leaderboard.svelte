@@ -91,11 +91,11 @@
 	dialog {
 		transition: opacity 0.25s;
 		padding: 0 1rem;
-		min-width: 50vw;
+		min-width: 61.6vw;
 		width: max-content;
 		max-width: 96vw;
 
-		background: var(--bg-1);
+		background: var(--bg-0);
 		color: var(--fg-1);
 	}
 
@@ -149,14 +149,14 @@
 		position: sticky;
 		top: 0;
 		width: 100%;
-		background: linear-gradient(var(--bg-1) 50%, #fff0);
+		background: linear-gradient(var(--bg-0) 50%, #fff0);
 	}
 
 	.big-score {
 		font-size: 2em;
 		font-family: "Exo", monospace;
 		font-weight: attr(--data-weight, 400);
-		text-shadow: 0 0 8px var(--bg-1);
+		text-shadow: 0 0 8px var(--bg-0);
 		margin: 0 1rem 0 0;
 	}
 
@@ -176,7 +176,7 @@
 		padding: 1rem 0;
 		width: 100%;
 		bottom: 0rem;
-		background: linear-gradient(#fff0, var(--bg-1) 50%);
+		background: linear-gradient(#fff0, var(--bg-0) 50%);
 	}
 
 	footer > * {

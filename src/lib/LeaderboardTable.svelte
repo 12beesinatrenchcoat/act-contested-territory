@@ -77,16 +77,16 @@
 	}
 
 	.pm {
-		color: dodgerblue;
+		color: var(--blue);
 		font-weight: 700;
 	}
 
 	.ex-plus {
-		color: blueviolet;
 		font-weight: 700;
 	}
 
-	.ex {
-		color: blueviolet;
+	.ex,
+	.ex-plus {
+		color: var(--purple);
 	}
 </style>
