@@ -27,6 +27,9 @@ const batchURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
 	+ "&valueRenderOption=UNFORMATTED_VALUE"
 	+ "&prettyPrint=false"
 
+/**
+ * @returns {Response<Data>}
+ */
 export async function GET({ setHeaders }) {
 	const mapPromise = client.request({ url: mapURL });
 	const batchPromise = client.request({ url: batchURL });
@@ -68,8 +71,6 @@ export async function GET({ setHeaders }) {
 					arr[4] = -1;
 					arr[5] = 0;
 				}
-
-
 
 				// 0: name, 1: image, 3: light, 4: conflict, 5: delta, 6: control; discovered is ignored
 				return [arr[0], arr[1], arr[3], arr[4], arr[5], arr[6]];

@@ -11,6 +11,11 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
 		"lint": "eslint ."
 	},
+	"dependencies": {
+		"@unpic/svelte": "^1.0.0",
+		"canvas": "^3.1.0",
+		"google-auth-library": "^9.15.1"
+	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.6",
 		"@eslint/js": "^9.20.0",
@@ -28,11 +33,10 @@
 	"pnpm": {
 		"overrides": {
 			"cookie": "^0.7.0"
-		}
+		},
+		"onlyBuiltDependencies": [
+			"canvas"
+		]
 	},
-	"packageManager": "pnpm@10.2.0+sha512.0d27364e0139c6aadeed65ada153135e0ca96c8da42123bd50047f961339dc7a758fc2e944b428f52be570d1bd3372455c1c65fa2e7aa0bfbf931190f9552001",
-	"dependencies": {
-		"@unpic/svelte": "^1.0.0",
-		"google-auth-library": "^9.15.1"
-	}
+	"packageManager": "pnpm@10.2.0+sha512.0d27364e0139c6aadeed65ada153135e0ca96c8da42123bd50047f961339dc7a758fc2e944b428f52be570d1bd3372455c1c65fa2e7aa0bfbf931190f9552001"
 }
