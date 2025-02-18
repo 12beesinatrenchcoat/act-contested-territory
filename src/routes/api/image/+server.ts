@@ -6,17 +6,17 @@ import { read } from "$app/server";
 import opentype, { type RenderOptions } from "opentype.js";
 
 // Importing fonts…
-import _Exo from "./Exo-Regular.ttf";
-import _TitilliumWebRegular from "./TitilliumWeb-Regular.ttf";
-import _TitilliumWebBold from "./TitilliumWeb-Bold.ttf";
+import _Exo from "$lib/fonts/Exo-Regular.ttf";
+import _TitilliumWebRegular from "$lib/fonts/TitilliumWeb-Regular.ttf";
+import _TitilliumWebBold from "$lib/fonts/TitilliumWeb-Bold.ttf";
 import type { CanvasRenderingContext2D } from "canvas";
 
 console.debug(_Exo, _TitilliumWebRegular, _TitilliumWebBold);
 
 const fonts = [
-	await read(_Exo.toLowerCase()).arrayBuffer(),
-	await read(_TitilliumWebRegular.toLowerCase()).arrayBuffer(),
-	await read(_TitilliumWebBold.toLowerCase()).arrayBuffer()
+	await read(_Exo).arrayBuffer(),
+	await read(_TitilliumWebRegular).arrayBuffer(),
+	await read(_TitilliumWebBold).arrayBuffer()
 ];
 
 const exo = opentype.parse(fonts[0])
