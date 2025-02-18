@@ -6,7 +6,7 @@ import { read } from "$app/server";
 import opentype, { type RenderOptions } from "opentype.js";
 
 // Importing fonts…
-import _Exo from "$lib/fonts/Exo-Regular.ttf";
+import _Exo from "$lib/fonts/exo.ttf";
 import _TitilliumWebRegular from "$lib/fonts/TitilliumWeb-Regular.ttf";
 import _TitilliumWebBold from "$lib/fonts/TitilliumWeb-Bold.ttf";
 import type { CanvasRenderingContext2D } from "canvas";
