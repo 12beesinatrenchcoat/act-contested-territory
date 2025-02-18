@@ -14,9 +14,9 @@ import type { CanvasRenderingContext2D } from "canvas";
 console.debug(_Exo, _TitilliumWebRegular, _TitilliumWebBold);
 
 const fonts = [
-	await read(_Exo).arrayBuffer(),
-	await read(_TitilliumWebRegular).arrayBuffer(),
-	await read(_TitilliumWebBold).arrayBuffer()
+	await read(_Exo.toLowerCase()).arrayBuffer(),
+	await read(_TitilliumWebRegular.toLowerCase()).arrayBuffer(),
+	await read(_TitilliumWebBold.toLowerCase()).arrayBuffer()
 ];
 
 const exo = opentype.parse(fonts[0])
