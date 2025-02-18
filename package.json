@@ -14,7 +14,8 @@
 	"dependencies": {
 		"@unpic/svelte": "^1.0.0",
 		"canvas": "^3.1.0",
-		"google-auth-library": "^9.15.1"
+		"google-auth-library": "^9.15.1",
+		"opentype.js": "^1.3.4"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.6",
