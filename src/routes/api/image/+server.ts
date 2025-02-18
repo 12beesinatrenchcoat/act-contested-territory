@@ -11,6 +11,8 @@ import _TitilliumWebRegular from "./TitilliumWeb-Regular.ttf";
 import _TitilliumWebBold from "./TitilliumWeb-Bold.ttf";
 import type { CanvasRenderingContext2D } from "canvas";
 
+console.debug(_Exo, _TitilliumWebRegular, _TitilliumWebBold);
+
 const fonts = [
 	await read(_Exo).arrayBuffer(),
 	await read(_TitilliumWebRegular).arrayBuffer(),
