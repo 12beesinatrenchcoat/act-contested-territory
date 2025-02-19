@@ -49,6 +49,8 @@
 		align-items: center;
 		padding: 0;
 		position: relative;
+
+		font-size: calc(1em * var(--scale, 1));
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -70,7 +72,7 @@
 	.base p {
 		display: block;
 		z-index: 20;
-		font-size: 1.5rem;
+		font-size: calc(1.5em * var(--scale, 1));
 		color: #fff;
 		filter: none;
 		z-index: 2;

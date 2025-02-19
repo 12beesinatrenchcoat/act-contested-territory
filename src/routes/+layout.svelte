@@ -1,7 +1,12 @@
-<script>
+<script lang="ts">
+	import { onMount } from "svelte";
 	import "./app.css";
 
 	let { children } = $props();
+	let dialog: HTMLDialogElement;
+
+	let theme = $state("system");
+	let scale = $state(1);
 
 	let now = $state(Date.now());
 	let timeUntilEnd = $derived(1746144000000 - now);
@@ -18,21 +23,111 @@
 			"s ",
 	);
 
+	onMount(() => {
+		if (localStorage.getItem("theme")) {
+			theme = localStorage.getItem("theme")!;
+		}
+		if (localStorage.getItem("scale")) {
+			scale = Number(localStorage.getItem("scale"))!;
+		}
+	});
+
+	$effect(() => updateColorScheme(theme));
+	$effect(() => updateScale(scale));
+
+	function updateColorScheme(theme: string) {
+		let themeToSet = "";
+		if (theme === "system") {
+			themeToSet = window.matchMedia("(prefers-color-scheme:dark)")
+				.matches
+				? "dark"
+				: "light";
+		} else {
+			themeToSet = theme;
+		}
+
+		localStorage.setItem("theme", theme);
+		document.documentElement.setAttribute("data-theme", themeToSet);
+	}
+
+	function updateScale(scale: number) {
+		let size = scale;
+		document.documentElement.style.setProperty("--scale", String(size));
+		localStorage.setItem("scale", String(scale));
+	}
+
 	setInterval(() => (now = Date.now()), 250);
 </script>
 
 <header>
 	<span>ACT Monthly 2025-04: Contested Territory</span>
-	<span
+	<button id="settings-button" onclick={() => dialog.showModal()}
+		>Settings</button
+	>
+	<span id="ends-in"
 		>{timeUntilEnd > 0
 			? "Event ends in: " + timeUntilEndString
 			: "Event is over!"}</span
 	>
 </header>
 
+<dialog bind:this={dialog}>
+	<h1>Settings</h1>
+
+	<fieldset>
+		<legend>Theme</legend>
+		<p>
+			Let there be {theme === "system"
+				? "whatever the system wants"
+				: theme}!
+		</p>
+		<label>
+			<input type="radio" name="theme" value="light" bind:group={theme} />
+			Light
+		</label>
+		<label>
+			<input type="radio" name="theme" value="dark" bind:group={theme} />
+			Dark
+		</label>
+		<label>
+			<input
+				type="radio"
+				name="theme"
+				value="system"
+				bind:group={theme}
+			/>
+			System
+		</label>
+	</fieldset>
+
+	<fieldset>
+		<legend>Map Scale</legend>
+		<p>How big the tiles are.</p>
+		<span class="valign">
+			<input
+				type="range"
+				name="scale"
+				bind:value={scale}
+				min="0.60"
+				max="1.5"
+				step="0.05"
+			/>
+			{scale.toFixed(2)}x
+		</span>
+	</fieldset>
+
+	<div>
+		<button onclick={() => dialog.close()}>Close</button>
+	</div>
+</dialog>
+
 {@render children()}
 
 <style>
+	p {
+		margin: 0;
+	}
+
 	header {
 		display: flex;
 		justify-content: space-between;
@@ -45,5 +140,27 @@
 		background: var(--bg-2);
 		backdrop-filter: blur(12px);
 		flex-wrap: wrap;
+	}
+
+	dialog > * + * {
+		margin-top: 1rem;
+	}
+
+	#settings-button {
+		height: auto;
+		margin: -0.25rem;
+		padding: 0.25rem 0.5rem;
+		background: var(--bg-3);
+		color: var(--fg-1);
+		border: none;
+
+		&:hover {
+			background: var(--bg-1);
+		}
+	}
+
+	#ends-in {
+		min-width: 26ch;
+		text-align: right;
 	}
 </style>

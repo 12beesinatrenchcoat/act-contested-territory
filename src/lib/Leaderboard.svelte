@@ -89,45 +89,7 @@
 
 <style>
 	dialog {
-		transition: opacity 0.25s;
 		padding: 0 1rem;
-		min-width: 61.6vw;
-		width: max-content;
-		max-width: 96vw;
-
-		background: var(--bg-0);
-		color: var(--fg-1);
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		dialog[open] {
-			animation: open 0.25s forwards;
-		}
-
-		dialog[open]::backdrop {
-			/* Can't animate this, so using box-shadow instead */
-			/* <3 https://stackoverflow.com/a/71764440 */
-			background: transparent;
-		}
-
-		@keyframes open {
-			from {
-				opacity: 0;
-				transform: scale(1.1);
-				box-shadow: 0 0 0 100vw #0000;
-			}
-			to {
-				opacity: 1;
-				transform: none;
-				box-shadow: 0 0 0 100vw #0006;
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion) {
-		dialog[open]::backdrop {
-			background: #0006;
-		}
 	}
 
 	#leaderboard {

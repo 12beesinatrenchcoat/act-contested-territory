@@ -87,15 +87,12 @@
 <Footer {totals} />
 
 <style>
-	:root {
-		--min-scale: 120px;
-		--conflict: #7441b6;
-		--light: #1b91d1;
-	}
-
 	main {
 		display: grid;
-		grid-template-columns: repeat(9, minmax(var(--min-scale), 1fr));
+		grid-template-columns: repeat(
+			9,
+			minmax(calc(128px * var(--scale, 1)), 1fr)
+		);
 		gap: 0.1rem;
 		padding: 4.5em;
 		overflow: auto;
