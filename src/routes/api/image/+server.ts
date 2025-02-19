@@ -5,23 +5,8 @@ import formatScore from "$lib/formatScore.js"
 import { read } from "$app/server";
 import opentype, { type RenderOptions } from "opentype.js";
 
-// Importing fonts…
-import _Exo from "$lib/fonts/exo.ttf";
-import _TitilliumWebRegular from "$lib/fonts/TitilliumWeb-Regular.ttf";
-import _TitilliumWebBold from "$lib/fonts/TitilliumWeb-Bold.ttf";
-import type { CanvasRenderingContext2D } from "canvas";
 
-console.debug(_Exo, _TitilliumWebRegular, _TitilliumWebBold);
-
-const fonts = [
-	await read(_Exo).arrayBuffer(),
-	await read(_TitilliumWebRegular).arrayBuffer(),
-	await read(_TitilliumWebBold).arrayBuffer()
-];
-
-const exo = opentype.parse(fonts[0])
-const titilliumWebRegular = opentype.parse(fonts[1])
-const titilliumWebBold = opentype.parse(fonts[2])
+let exo: opentype.Font, titilliumWebRegular: opentype.Font, titilliumWebBold: opentype.Font;
 
 const colors = {
 	conflict1: "#ae90fb",
@@ -38,6 +23,19 @@ const ctx = canvas.getContext("2d");
 
 export async function GET({ fetch, setHeaders }) {
 	const { map } = await (await fetch(base + "/api/data")).json() as Data;
+
+	// Importing fonts…
+	// It feels like there's a better way to do this… but it works.
+	// And I hate it, but it'll do for now (forever).
+	await Promise.all([
+		(await fetch(base + "/fonts/Exo-Regular.ttf")).arrayBuffer(),
+		(await fetch(base + "/fonts/TitilliumWeb-Regular.ttf")).arrayBuffer(),
+		(await fetch(base + "/fonts/TitilliumWeb-Bold.ttf")).arrayBuffer(),
+	]).then(arr => {
+		exo = opentype.parse(arr[0]);
+		titilliumWebRegular = opentype.parse(arr[1]);
+		titilliumWebBold = opentype.parse(arr[2]);
+	});
 
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
 
