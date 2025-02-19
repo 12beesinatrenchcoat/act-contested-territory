@@ -5,7 +5,7 @@ import { json } from "@sveltejs/kit";
 const keys = JSON.parse(CREDS);
 
 const client = auth.fromJSON(keys);
-// @ts-ignore
+// @ts-expect-error - scopes does exist, I don't know what TypeScript is on about
 client.scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
 
 const BASE_URL = "https://sheets.googleapis.com/v4/spreadsheets/"

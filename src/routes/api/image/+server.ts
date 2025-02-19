@@ -1,9 +1,9 @@
 import { base } from "$app/paths";
 import { createCanvas, loadImage } from "canvas";
-import formatScore from "$lib/formatScore.js"
-import opentype from "opentype.js";
+import formatScore from "$lib/formatScore"
+import opentype, { type Font } from "opentype.js";
 
-let exo: opentype.Font, titilliumWebRegular: opentype.Font, titilliumWebBold: opentype.Font;
+let exo: Font, titilliumWebRegular: Font, titilliumWebBold: Font;
 
 const colors = {
 	conflict1: "#ae90fb",
@@ -165,6 +165,6 @@ function drawText(font: opentype.Font, text: string, x: number, y: number, size:
 
 	const path = font.getPath(text, x, y, size);
 	path.fill = color;
-	// @ts-ignore - Typescript doesn't like this very much, but it works
+	// @ts-expect-error- Typescript doesn't like this very much, but it works
 	return path.draw(ctx);
 }

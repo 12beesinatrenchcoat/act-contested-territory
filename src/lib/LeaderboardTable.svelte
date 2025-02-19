@@ -38,13 +38,13 @@
 				</td>
 			</tr>
 		{/each}
+
 		{#each additionalRows as row}
 			<tr>
 				<td>{row + 1}</td>
-				<!-- Blank cell so Safari draws the borders -->
-				{#each [1, 2]}
-					<td></td>
-				{/each}
+				<!-- Add blank cells so Safari draws the borders -->
+				<td></td>
+				<td></td>
 			</tr>
 		{/each}
 	</tbody>
