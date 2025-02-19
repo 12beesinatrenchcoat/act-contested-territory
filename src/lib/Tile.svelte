@@ -38,6 +38,8 @@
 {/if}
 
 <style>
+	/* Grid rules are in /src/routes/+page.svelte */
+
 	.tile {
 		aspect-ratio: 1;
 		width: 100%;
@@ -72,7 +74,8 @@
 	.base p {
 		display: block;
 		z-index: 20;
-		font-size: calc(1.5em * var(--scale, 1));
+		font-size: 150%;
+		font-weight: 700;
 		color: #fff;
 		filter: none;
 		z-index: 2;
@@ -97,14 +100,15 @@
 		user-select: none;
 	}
 
+	.tile.neutral,
 	.tile.undiscovered {
 		background: var(--bg-3);
-		border: 2px dashed var(--fg-2);
+		border: calc(2px * var(--scale, 1)) dashed var(--fg-2);
+	}
 
-		& > p {
-			color: var(--fg-2);
-			filter: none;
-		}
+	.tile.undiscovered > p {
+		color: var(--fg-2);
+		filter: none;
 	}
 
 	.tile-title {

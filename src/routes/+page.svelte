@@ -89,10 +89,7 @@
 <style>
 	main {
 		display: grid;
-		grid-template-columns: repeat(
-			9,
-			minmax(calc(128px * var(--scale, 1)), 1fr)
-		);
+		grid-template-columns: repeat(9, calc(128px * var(--scale, 1)));
 		gap: 0.1rem;
 		padding: 4.5em;
 		overflow: auto;

@@ -40,7 +40,7 @@
 		if (theme === "system") {
 			themeToSet = window.matchMedia("(prefers-color-scheme:dark)")
 				.matches
-				? "dark"
+				? "conflict"
 				: "light";
 		} else {
 			themeToSet = theme;
@@ -77,27 +77,37 @@
 	<fieldset>
 		<legend>Theme</legend>
 		<p>
-			Let there be {theme === "system"
-				? "whatever the system wants"
-				: theme}!
+			How de{theme}ful!
 		</p>
-		<label>
-			<input type="radio" name="theme" value="light" bind:group={theme} />
-			Light
-		</label>
-		<label>
-			<input type="radio" name="theme" value="dark" bind:group={theme} />
-			Dark
-		</label>
-		<label>
-			<input
-				type="radio"
-				name="theme"
-				value="system"
-				bind:group={theme}
-			/>
-			System
-		</label>
+		<p>
+			<label>
+				<input
+					type="radio"
+					name="theme"
+					value="light"
+					bind:group={theme}
+				/>
+				Light
+			</label>
+			<label>
+				<input
+					type="radio"
+					name="theme"
+					value="conflict"
+					bind:group={theme}
+				/>
+				Conflict
+			</label>
+			<label>
+				<input
+					type="radio"
+					name="theme"
+					value="system"
+					bind:group={theme}
+				/>
+				System
+			</label>
+		</p>
 	</fieldset>
 
 	<fieldset>
@@ -108,7 +118,7 @@
 				type="range"
 				name="scale"
 				bind:value={scale}
-				min="0.60"
+				min="0.50"
 				max="1.5"
 				step="0.05"
 			/>

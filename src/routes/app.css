@@ -25,7 +25,7 @@
 	--bg-3: #aaab
 }
 
-[data-theme="dark"] {
+[data-theme="conflict"] {
 	--fg-1: #fff;
 	--fg-2: #ddd;
 	--fg-3: #ccc;
@@ -47,7 +47,11 @@ body {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	;
+}
+
+main {
+	align-self: center;
+	max-width: 100%;
 }
 
 article {
