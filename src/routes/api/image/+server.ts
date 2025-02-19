@@ -1,10 +1,7 @@
 import { base } from "$app/paths";
-import { registerFont } from "canvas";
 import { createCanvas, loadImage } from "canvas";
 import formatScore from "$lib/formatScore.js"
-import { read } from "$app/server";
-import opentype, { type RenderOptions } from "opentype.js";
-
+import opentype from "opentype.js";
 
 let exo: opentype.Font, titilliumWebRegular: opentype.Font, titilliumWebBold: opentype.Font;
 
@@ -28,13 +25,19 @@ export async function GET({ fetch, setHeaders }) {
 	// It feels like there's a better way to do this… but it works.
 	// And I hate it, but it'll do for now (forever).
 	await Promise.all([
-		(await fetch(base + "/fonts/Exo-Regular.ttf")).arrayBuffer(),
-		(await fetch(base + "/fonts/TitilliumWeb-Regular.ttf")).arrayBuffer(),
-		(await fetch(base + "/fonts/TitilliumWeb-Bold.ttf")).arrayBuffer(),
-	]).then(arr => {
-		exo = opentype.parse(arr[0]);
-		titilliumWebRegular = opentype.parse(arr[1]);
-		titilliumWebBold = opentype.parse(arr[2]);
+		fetch(base + "/fonts/Exo-Regular.subset.ttf"),
+		fetch(base + "/fonts/TitilliumWeb-Regular.subset.ttf"),
+		fetch(base + "/fonts/TitilliumWeb-Bold.subset.ttf"),
+	]).then(async res => {
+		await Promise.all([
+			res[0].arrayBuffer(),
+			res[1].arrayBuffer(),
+			res[2].arrayBuffer(),
+		]).then(arr => { // wtf am i doing
+			exo = opentype.parse(arr[0]);
+			titilliumWebRegular = opentype.parse(arr[1]);
+			titilliumWebBold = opentype.parse(arr[2]);
+		});
 	});
 
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
