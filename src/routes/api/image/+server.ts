@@ -15,11 +15,25 @@ const colors = {
 	light3: "#122c6f",
 }
 
-const canvas = createCanvas(1080, 1080);
+const SCALE = 2.0;
+
+const canvas = createCanvas(1080 * SCALE, 1080 * SCALE);
 const ctx = canvas.getContext("2d");
+ctx.scale(SCALE, SCALE);
 
 export async function GET({ fetch, setHeaders }) {
-	const { map } = await (await fetch(base + "/api/data")).json() as Data;
+	console.log("Image request recieved!");
+	console.time()
+
+	const { map, totals } = await (await fetch(base + "/api/data")).json() as Data;
+	console.timeLog("default", "Data fetched…");
+
+	// Reset the canvas
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+	// Background
+	ctx.fillStyle = "lightgrey";
+	ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 	// Importing fonts…
 	// It feels like there's a better way to do this… but it works.
@@ -40,11 +54,10 @@ export async function GET({ fetch, setHeaders }) {
 		});
 	});
 
-	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	console.timeLog("default", "Fonts imported…");
 
+	// Fetch and draw all the images first
 	const images = [];
-
-	// All the tiles
 	for (let i = 0; i < map.length; i++) {
 		const x = (i % 9) * 110 + 50;
 		const y = Math.floor(i / 9) * 110 + 50;
@@ -62,17 +75,25 @@ export async function GET({ fetch, setHeaders }) {
 
 			images.push(image);
 		} else {
-			ctx.fillStyle = "white";
+			ctx.fillStyle = "darkgrey";
 			ctx.fillRect(x, y, 100, 100);
 		}
+	}
 
-		// Wait for all images to load before continuing
-		await Promise.allSettled(images)
+	// Wait for all images to load before continuing
+	await Promise.allSettled(images)
+
+	console.timeLog("default", "Images drawn…");
+
+	// Then drawing on top of the tiles
+	for (let i = 0; i < map.length; i++) {
+		const x = (i % 9) * 110 + 50;
+		const y = Math.floor(i / 9) * 110 + 50;
 
 		// Tile control
 		if (map[i][5] === "light" || map[i][5] === "conflict") {
 			// Tint and border
-			ctx.lineWidth = 3;
+			ctx.lineWidth = 4;
 			if (map[i][5] === "light") {
 				ctx.fillStyle = colors.light2 + "c4";
 				ctx.strokeStyle = colors.light1;
@@ -84,35 +105,66 @@ export async function GET({ fetch, setHeaders }) {
 			ctx.strokeRect(x, y, 100, 100);
 
 			// Control + delta
-			drawText(titilliumWebBold, map[i][5].toUpperCase(), x + 2, y + 14, 14, "white");
-			drawText(exo, formatScore(map[i][4], true), x + 2, y + 28, 12, "white");
+			drawText(titilliumWebBold, map[i][5].toUpperCase(), x + 4, y + 18, 18, "white");
+			if (map[i][0] !== "LIGHT" && map[i][0] !== "CONFLICT") {
+				drawText(exo, formatScore(map[i][4], true), x + 4, y + 94, 14, "white");
+			}
 
 		} else {
+			if (map[i][0] !== "???") {
+				ctx.fillStyle = "#fffb";
+				ctx.fillRect(x, y + 80, 100, 20);
+				drawText(exo, formatScore(map[i][4], true), x + 4, y + 94, 14, "black");
+			}
 			// Tile is neutral
-
 		}
 	}
+
+	// Bottom Scorebar
+	const cutoffs = [
+		Math.max(totals[0] / 81 * 1080, 100),
+		1080 - Math.max(totals[1] / 81 * 1080, 100)
+	];
+
+	console.log(cutoffs);
+	ctx.fillStyle = colors.light2;
+	ctx.fillRect(0, 1060, cutoffs[0], 20);
+	ctx.fillStyle = colors.conflict2;
+	ctx.fillRect(cutoffs[1], 1060, 999, 20);
+
+	drawText(titilliumWebBold, "LIGHT " + totals[0], 5, 1075, 14, "white");
+	drawText(titilliumWebBold, totals[1] + " CONFLICT", 1075, 1075, 14, "white", true);
 
 	// Title
 	drawText(titilliumWebRegular, "Monthly 2025-03: Contested Territory", 50, 40, 28);
 	drawText(titilliumWebRegular, "Last updated: " + new Date().toUTCString(), 510, 40, 14);
 
+	console.timeLog("default", "Everything else drawn…");
 
 	// Image export
-	const img = canvas.toBuffer("image/png");
+	const img = canvas.toBuffer("image/jpeg");
+
+	console.timeEnd();
+	console.log("Image exported!");
 
 	setHeaders({
-		"content-type": "image/png",
+		"content-type": "image/jpeg",
 		"content-length": String(img.length),
+		// "cache-control": "public, max-age=300",
 	})
+
 
 	return new Response(img);
 }
 
 
-function drawText(font: opentype.Font, text: string, x: number, y: number, size: number, color?: string) {
+function drawText(font: opentype.Font, text: string, x: number, y: number, size: number, color = "black", alignRight = false) {
+	if (alignRight) {
+		x -= font.getAdvanceWidth(text, size);
+	}
+
 	const path = font.getPath(text, x, y, size);
-	path.fill = color || "black";
+	path.fill = color;
 	// @ts-ignore - Typescript doesn't like this very much, but it works
 	return path.draw(ctx);
 }
