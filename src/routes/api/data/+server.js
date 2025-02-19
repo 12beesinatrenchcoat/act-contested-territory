@@ -33,6 +33,7 @@ const batchURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
 export async function GET({ setHeaders }) {
 	const mapPromise = client.request({ url: mapURL });
 	const batchPromise = client.request({ url: batchURL });
+	let response;
 
 	/** @type {string} */
 	let date = "";
@@ -119,17 +120,28 @@ export async function GET({ setHeaders }) {
 
 			}
 
+		})
+		.catch(error => {
+
+			console.error("Something went very wrong…", error.message);
+			response = new Response("Something went very wrong, please check back later. Ping @12beesinatrenchcoat if this happens after a minute.", {
+				status: 500,
+				statusText: "fuck"
+			})
 		});
 
-	setHeaders({
-		"cache-control": "public, max-age=60"
-	})
+	if (!response) {
+		response = json({
+			date,
+			map,
+			totals,
+			leaderboards,
+		});
 
-	return json({
-		date,
-		map,
-		totals,
-		leaderboards,
+		setHeaders({
+			"cache-control": "public, max-age=60"
+		});
 	}
-	);
+
+	return response;
 }
