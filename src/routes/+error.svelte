@@ -22,23 +22,15 @@
 	</p>
 </article>
 
+<!-- Empty dev for centering -->
+<div></div>
+
 <style>
 	h1 {
 		background: var(--red);
-		position: absolute;
-		top: 1.5rem;
-		left: 0;
-		right: 0;
-		padding-left: 1.5rem;
-	}
-
-	/* This is disgusting, but it's fine. */
-	article > div {
-		margin-top: 4.5rem;
-	}
-
-	.selectable {
-		user-select: all;
-		background: var(--bg-2);
+		color: white;
+		padding: 0 1.5em;
+		margin: 0 -1.5em;
+		max-width: 100vw;
 	}
 </style>

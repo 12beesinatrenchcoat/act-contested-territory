@@ -122,6 +122,10 @@ dialog {
 	}
 }
 
+.selectable {
+	user-select: all;
+	background: var(--bg-2);
+}
 
 /* Other utilities */
 .valign {

@@ -1,18 +1,22 @@
 <script lang="ts">
+	import data_example from "$lib/data_example.json";
 	const BASE_URL = "https://act.glasseater.moe/contested-territory/api/";
 </script>
 
 <article>
+	<a href="/contested-territory">Back to map</a>
 	<section>
 		<h1>/api/</h1>
 		<p>
 			Hello! For some reason, this project has a bit of an API (not
 			really). Here's the endpoints.
+			<br />
+			They're a lot of a mess.
 		</p>
 
 		<p>
 			<b>Base URL:</b>
-			<code>{BASE_URL}</code> <br />
+			<code class="selectable">{BASE_URL}</code> <br />
 			All routes will be relative to this URL.
 		</p>
 	</section>
@@ -77,7 +81,7 @@
 		</ul>
 
 		<h4>Example output</h4>
-		<textarea> </textarea>
+		<textarea rows="12">{JSON.stringify(data_example, null, 2)}</textarea>
 	</section>
 
 	<section>
@@ -89,6 +93,7 @@
 
 		<h3>Return value</h3>
 		<p>Returns an image showing the current state of the map.</p>
+		<p>Image is 2160 x 2160 JPEG.</p>
 	</section>
 </article>
 
@@ -108,6 +113,11 @@
 
 	section + section {
 		margin-top: 2rem;
+	}
+
+	textarea {
+		width: 100%;
+		font-family: monospace;
 	}
 
 	.get {
