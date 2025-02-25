@@ -80,6 +80,7 @@
 		font-size: 150%;
 		font-weight: 700;
 		color: #fff;
+		text-shadow: none;
 		filter: none;
 		z-index: 2;
 	}
@@ -163,19 +164,7 @@
 
 	.conflict,
 	.conflict::before {
-		background: var(--conflict-2);
-	}
-
-	@media (prefers-color-scheme: dark) {
-		.light,
-		.light::before {
-			background: var(--light-3);
-		}
-
-		.conflict,
-		.conflict::before {
-			background: var(--conflict-3);
-		}
+		background: var(--conflict-3);
 	}
 
 	.light::before,
@@ -186,7 +175,7 @@
 	.light::after,
 	.conflict::after {
 		font-weight: 700;
-		color: #fffd;
+		color: white;
 	}
 
 	.light:not(.base)::after {
