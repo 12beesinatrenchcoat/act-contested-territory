@@ -65,14 +65,7 @@
 
 <main id="grid">
 	{#each map as [tile, image, , , scoreDelta, control], index}
-		<Tile
-			{tile}
-			{image}
-			{scoreDelta}
-			{control}
-			{index}
-			open={handleChange}
-		/>
+		<Tile {tile} {image} {scoreDelta} {control} {index} open={handleChange} />
 	{/each}
 
 	<Leaderboard
@@ -92,6 +85,6 @@
 		grid-template-columns: repeat(9, calc(128px * var(--scale, 1)));
 		gap: 0.1rem;
 		padding: 4.5em;
-		overflow: auto;
+		overflow: scroll auto;
 	}
 </style>

@@ -3,7 +3,7 @@
 	import formatScore from "$lib/formatScore";
 
 	const options = { cloudflare: { domain: "assets.glasseater.moe" } };
-	const operations = { cloudflare: { quality: 65 } };
+	const breakpoints = [128, 256];
 
 	let { tile, image, scoreDelta, control, index, open } = $props();
 </script>
@@ -31,7 +31,8 @@
 			aspectRatio="1"
 			fallback="cloudflare"
 			{options}
-			{operations}
+			{breakpoints}
+			priority
 		/>
 		<p class="tile-score">{formatScore(scoreDelta, true)}</p>
 	</button>
@@ -57,7 +58,9 @@
 
 	@media (prefers-reduced-motion: no-preference) {
 		.tile {
-			transition: all 0.15s;
+			transition:
+				transform 0.15s,
+				box-shadow 0.15s;
 		}
 	}
 
@@ -67,7 +70,7 @@
 		width: max-content;
 		display: none;
 		pointer-events: none;
-		filter: drop-shadow(1px 1px 1px #000) drop-shadow(0 0 3px #0004);
+		text-shadow: 1px 1px 2px #000;
 		color: white;
 	}
 
@@ -84,7 +87,7 @@
 	.tile:not(.unhoverable):hover {
 		transform: scale(1.15);
 		filter: brightness(1.05);
-		box-shadow: 0 0 8ch 1ch #0006;
+		box-shadow: 0 0 8ch 1ch #000;
 		z-index: 1;
 		cursor: pointer;
 	}
@@ -103,7 +106,6 @@
 	.tile.neutral,
 	.tile.undiscovered {
 		background: var(--bg-3);
-		border: calc(2px * var(--scale, 1)) dashed var(--fg-2);
 	}
 
 	.tile.undiscovered > p {

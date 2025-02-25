@@ -39,7 +39,6 @@
 	}
 
 	footer > * {
-		color: white;
 		min-width: 2ch;
 		display: flex;
 		justify-content: space-between;
@@ -47,21 +46,23 @@
 	}
 
 	#light {
-		background: var(--light-2);
+		background: var(--light-1);
 		text-align: right;
 	}
 
 	#conflict {
-		background: var(--conflict-2);
+		background: var(--conflict-1);
 	}
 
 	#light,
 	#conflict {
 		min-width: 12ch;
+		color: black;
 	}
 
 	#neutral {
 		background: #444c;
+		color: white;
 		text-align: center;
 		flex-grow: 1;
 		justify-content: center;
