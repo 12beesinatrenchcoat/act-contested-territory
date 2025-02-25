@@ -18,28 +18,30 @@
 		"opentype.js": "^1.3.4"
 	},
 	"devDependencies": {
-		"@eslint/compat": "^1.2.6",
-		"@eslint/js": "^9.20.0",
+		"@eslint/compat": "^1.2.7",
+		"@eslint/js": "^9.21.0",
 		"@sveltejs/adapter-netlify": "^4.4.1",
 		"@sveltejs/kit": "^2.17.2",
 		"@sveltejs/vite-plugin-svelte": "^5.0.3",
 		"@types/opentype.js": "^1.3.8",
-		"eslint": "^9.20.1",
+		"eslint": "^9.21.0",
 		"eslint-plugin-svelte": "^2.46.1",
 		"globals": "^15.15.0",
-		"svelte": "^5.20.2",
+		"svelte": "^5.20.4",
 		"svelte-check": "^4.1.4",
 		"svelte-eslint-parser": "^0.43.0",
 		"typescript": "^5.7.3",
-		"typescript-eslint": "^8.24.1",
-		"vite": "^6.1.0"
+		"typescript-eslint": "^8.25.0",
+		"vite": "^6.2.0"
 	},
 	"pnpm": {
 		"overrides": {
-			"cookie": "^0.7.0"
+			"cookie": "^0.7.0",
+			"esbuild": "^0.25.0"
 		},
 		"onlyBuiltDependencies": [
-			"canvas"
+			"canvas",
+			"esbuild"
 		]
 	},
 	"packageManager": "pnpm@10.2.0+sha512.0d27364e0139c6aadeed65ada153135e0ca96c8da42123bd50047f961339dc7a758fc2e944b428f52be570d1bd3372455c1c65fa2e7aa0bfbf931190f9552001"
