@@ -64,7 +64,7 @@ export async function GET({ fetch, setHeaders }) {
 
 		// Tile background
 		if (map[i][1] !== null) {
-			const url = "https://assets.glasseater.moe/" + map[i][1];
+			const url = "https://assets.glasseater.moe/ctmap/" + map[i][1]?.replace(".webp", ".jpg");
 			const image = loadImage(url)
 				.then((image) => {
 					ctx.drawImage(image, x, y, 100, 100);
@@ -126,7 +126,6 @@ export async function GET({ fetch, setHeaders }) {
 		1080 - Math.max(totals[1] / 81 * 1080, 100)
 	];
 
-	console.log(cutoffs);
 	ctx.fillStyle = colors.light2;
 	ctx.fillRect(0, 1060, cutoffs[0], 20);
 	ctx.fillStyle = colors.conflict2;
