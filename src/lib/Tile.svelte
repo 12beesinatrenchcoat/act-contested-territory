@@ -54,14 +54,9 @@
 		position: relative;
 
 		font-size: calc(1em * var(--scale, 1));
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.tile {
-			transition:
-				transform 0.15s,
-				box-shadow 0.15s;
-		}
+		transition:
+			transform 0.15s,
+			box-shadow 0.15s;
 	}
 
 	p {
@@ -88,7 +83,7 @@
 	.tile:not(.unhoverable):hover {
 		transform: scale(1.15);
 		filter: brightness(1.05);
-		box-shadow: 0 0 8ch 1ch #000;
+		box-shadow: 0 0 12ch 0.5ch #000b;
 		z-index: 1;
 		cursor: pointer;
 	}
@@ -111,6 +106,7 @@
 
 	.tile.undiscovered > p {
 		color: var(--fg-2);
+		text-shadow: none;
 		filter: none;
 	}
 

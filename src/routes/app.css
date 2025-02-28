@@ -80,7 +80,10 @@ a {
 }
 
 [data-animations="false"] {
-	* {
+
+	*,
+	*::after,
+	*::before {
 		transition: all 0s !important;
 		animation: none !important;
 	}
