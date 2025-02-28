@@ -8,7 +8,6 @@
 	let theme = $state("system");
 	let scale = $state(1);
 	let animations = $state(true);
-	let reducedMotion = false;
 
 	let bumpscosityIndex = $state(0);
 	const bumpscosityValues = [0, 1, 12, 50, 76, 100, 1000];
@@ -36,10 +35,7 @@
 		if (localStorage.getItem("animations")) {
 			animations = Boolean(localStorage.getItem("animations"))!;
 		} else {
-			if (window.matchMedia("(prefers-reduced-motion)").matches) {
-				animations = false;
-				reducedMotion = true;
-			}
+			animations = !window.matchMedia("(prefers-reduced-motion)").matches;
 		}
 		if (localStorage.getItem("bumpscosity")) {
 			bumpscosityIndex = Number(localStorage.getItem("bumpscosity"));
