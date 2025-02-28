@@ -7,6 +7,11 @@
 
 	let theme = $state("system");
 	let scale = $state(1);
+	let animations = $state(true);
+	let reducedMotion = false;
+
+	let bumpscosityIndex = $state(0);
+	const bumpscosityValues = [0, 1, 12, 50, 76, 100, 1000];
 
 	let now = $state(Date.now());
 	let timeUntilEnd = $derived(1746144000000 - now);
@@ -17,9 +22,7 @@
 			"h " +
 			Math.floor(((timeUntilEnd % 86_400_000) % 3_600_000) / 60_000) +
 			"m " +
-			Math.floor(
-				(((timeUntilEnd % 86_400_000) % 3_600_000) % 60_000) / 1_000,
-			) +
+			Math.floor((((timeUntilEnd % 86_400_000) % 3_600_000) % 60_000) / 1_000) +
 			"s ",
 	);
 
@@ -30,16 +33,28 @@
 		if (localStorage.getItem("scale")) {
 			scale = Number(localStorage.getItem("scale"))!;
 		}
+		if (localStorage.getItem("animations")) {
+			animations = Boolean(localStorage.getItem("animations"))!;
+		} else {
+			if (window.matchMedia("(prefers-reduced-motion)").matches) {
+				animations = false;
+				reducedMotion = true;
+			}
+		}
+		if (localStorage.getItem("bumpscosity")) {
+			bumpscosityIndex = Number(localStorage.getItem("bumpscosity"));
+		}
 	});
 
 	$effect(() => updateColorScheme(theme));
 	$effect(() => updateScale(scale));
+	$effect(() => updateAnimations(animations));
+	$effect(() => updateBumpscosity(bumpscosityIndex));
 
 	function updateColorScheme(theme: string) {
 		let themeToSet = "";
 		if (theme === "system") {
-			themeToSet = window.matchMedia("(prefers-color-scheme:dark)")
-				.matches
+			themeToSet = window.matchMedia("(prefers-color-scheme:dark)").matches
 				? "conflict"
 				: "light";
 		} else {
@@ -56,7 +71,18 @@
 		localStorage.setItem("scale", String(scale));
 	}
 
-	setInterval(() => (now = Date.now()), 250);
+	function updateAnimations(active: boolean) {
+		animations = active;
+		document.documentElement.setAttribute("data-animations", String(active));
+		localStorage.setItem("animations", String(active));
+	}
+
+	function updateBumpscosity(index: number) {
+		bumpscosityIndex = index;
+		localStorage.setItem("bumpscosity", String(index));
+	}
+
+	setInterval(() => (now = Date.now()), 500);
 </script>
 
 <header>
@@ -81,40 +107,26 @@
 		</p>
 		<p>
 			<label>
-				<input
-					type="radio"
-					name="theme"
-					value="light"
-					bind:group={theme}
-				/>
+				<input type="radio" name="theme" value="light" bind:group={theme} />
 				Light
 			</label>
 			<label>
-				<input
-					type="radio"
-					name="theme"
-					value="conflict"
-					bind:group={theme}
-				/>
+				<input type="radio" name="theme" value="conflict" bind:group={theme} />
 				Conflict
 			</label>
 			<label>
-				<input
-					type="radio"
-					name="theme"
-					value="system"
-					bind:group={theme}
-				/>
+				<input type="radio" name="theme" value="system" bind:group={theme} />
 				System
 			</label>
 		</p>
 	</fieldset>
 
 	<fieldset>
-		<legend>Map Scale</legend>
-		<p>How big the tiles are.</p>
+		<legend>Map Settings</legend>
 		<span class="valign">
+			<label for="map-scale">Scale</label>
 			<input
+				id="map-scale"
 				type="range"
 				name="scale"
 				bind:value={scale}
@@ -124,6 +136,28 @@
 			/>
 			{scale.toFixed(2)}x
 		</span>
+	</fieldset>
+
+	<fieldset>
+		<legend>Other Settings</legend>
+		<label>
+			Animations
+			<input type="checkbox" name="animations" bind:checked={animations} />
+		</label>
+
+		<div>
+			<label class="valign">
+				Bumpscosity
+				<input
+					type="range"
+					min="0"
+					max="6"
+					step="1"
+					bind:value={bumpscosityIndex}
+				/>
+				{bumpscosityValues[bumpscosityIndex]}
+			</label>
+		</div>
 	</fieldset>
 
 	<div>
@@ -167,6 +201,10 @@
 		&:hover {
 			background: var(--bg-1);
 		}
+	}
+
+	input[type="range"] {
+		margin: 0 0.5ch;
 	}
 
 	#ends-in {
