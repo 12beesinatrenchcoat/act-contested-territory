@@ -22,7 +22,9 @@
 	--bg-0: #fff;
 	--bg-1: lightgrey;
 	--bg-2: #dddc;
-	--bg-3: #aaab
+	--bg-3: #aaab;
+
+	--shadow: #222a;
 }
 
 [data-theme="conflict"] {
@@ -33,7 +35,9 @@
 	--bg-0: #000;
 	--bg-1: #222;
 	--bg-2: #444c;
-	--bg-3: #777a
+	--bg-3: #777a;
+
+	--shadow: #000c;
 }
 
 

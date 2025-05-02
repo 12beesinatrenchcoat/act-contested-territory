@@ -40,7 +40,6 @@
 
 <style>
 	/* Grid rules are in /src/routes/+page.svelte */
-
 	.tile {
 		aspect-ratio: 1;
 		width: 100%;
@@ -83,7 +82,7 @@
 	.tile:not(.unhoverable):hover {
 		transform: scale(1.15);
 		filter: brightness(1.05);
-		box-shadow: 0 0 12ch 0.5ch #000b;
+		box-shadow: 0 0 4ch 0.5ch var(--shadow);
 		z-index: 1;
 		cursor: pointer;
 	}
@@ -128,7 +127,7 @@
 	}
 
 	.neutral {
-		border: 0.12rem solid grey;
+		border: none;
 	}
 
 	.light::before,
@@ -149,8 +148,8 @@
 	.light:hover::after,
 	.conflict:hover::before,
 	.conflict:hover::after {
-		opacity: 0;
-		transition: opacity 0.15s;
+		opacity: 0.15;
+		transition: opacity 0.33s;
 	}
 
 	.light,

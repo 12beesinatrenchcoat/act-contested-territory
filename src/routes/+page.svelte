@@ -21,8 +21,12 @@
 
 	onMount(() => {
 		const interval = setInterval(() => {
-			console.log("fetching new data");
-			invalidate(base + "/api/data");
+			try {
+				console.log("fetching new data");
+				invalidate(base + "/api/data");
+			} catch (error) {
+				console.error("Failed to fetch new data", error);
+			}
 		}, 90000);
 
 		return () => clearInterval(interval);
@@ -50,7 +54,8 @@
 	</script>
 
 	<title>
-		ACT Contested Territory - Light {totals[0]} : {totals[1]} Conflict
+		[Light {totals[0]} - Conflict {totals[1]}] Contested Territory - ACT Monthly
+		2025-05
 	</title>
 
 	<meta name="description" content={description} />

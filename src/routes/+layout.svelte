@@ -13,7 +13,7 @@
 	const bumpscosityValues = [0, 1, 12, 50, 76, 100, 1000];
 
 	let now = $state(Date.now());
-	let timeUntilEnd = $derived(1746144000000 - now);
+	let timeUntilEnd = $derived(1748822400_000 - now);
 	let timeUntilEndString = $derived(
 		Math.floor(timeUntilEnd / 86_400_000) +
 			"d " +
@@ -22,7 +22,7 @@
 			Math.floor(((timeUntilEnd % 86_400_000) % 3_600_000) / 60_000) +
 			"m " +
 			Math.floor((((timeUntilEnd % 86_400_000) % 3_600_000) % 60_000) / 1_000) +
-			"s ",
+			"s "
 	);
 
 	onMount(() => {
@@ -82,14 +82,14 @@
 </script>
 
 <header>
-	<span>ACT Monthly 2025-04: Contested Territory</span>
+	<span>ACT Monthly 2025-05: Contested Territory</span>
 	<button id="settings-button" onclick={() => dialog.showModal()}
 		>Settings</button
 	>
 	<span id="ends-in"
 		>{timeUntilEnd > 0
-			? "Event ends in: " + timeUntilEndString
-			: "Event is over!"}</span
+			? "Monthly ends in: " + timeUntilEndString
+			: "Monthly is over!"}</span
 	>
 </header>
 

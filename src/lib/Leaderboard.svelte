@@ -9,10 +9,7 @@
 
 	const bigScoreWeight = (teamScore: number, opponentScore: number) => {
 		if (teamScore > opponentScore) {
-			return (
-				500 +
-				Math.min((teamScore - opponentScore) / 25_000_000, 1) * 250
-			);
+			return 500 + Math.min((teamScore - opponentScore) / 25_000_000, 1) * 250;
 		} else {
 			return 400;
 		}
@@ -41,10 +38,7 @@
 					<div
 						class="big-score"
 						style={"font-weight:" +
-							bigScoreWeight(
-								selectedValues[2],
-								selectedValues[3],
-							)}
+							bigScoreWeight(selectedValues[2], selectedValues[3])}
 					>
 						{formatScore(selectedValues[2])}
 					</div>
@@ -55,10 +49,7 @@
 					<div
 						class="big-score"
 						style={"font-weight:" +
-							bigScoreWeight(
-								selectedValues[3],
-								selectedValues[2],
-							)}
+							bigScoreWeight(selectedValues[3], selectedValues[2])}
 					>
 						{formatScore(selectedValues[3])}
 					</div>
@@ -82,7 +73,6 @@
 
 		<footer>
 			<button onclick={() => leaderboardDialog.close()}>Close</button>
-			<p>{selectedName} - index {selectedIndex}</p>
 		</footer>
 	</div>
 </dialog>
@@ -135,13 +125,17 @@
 		justify-content: space-between;
 		align-items: center;
 		position: sticky;
-		padding: 1rem 0;
 		width: 100%;
 		bottom: 0rem;
+		margin: 1em 0 0;
 		background: linear-gradient(#fff0, var(--bg-0) 50%);
 	}
 
-	footer > * {
-		margin: 0;
+	footer > button {
+		flex-grow: 1;
+		padding: 1ch;
+		margin: 0 -0.5em;
+		border: none;
+		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
 	}
 </style>

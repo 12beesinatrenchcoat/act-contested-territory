@@ -4,10 +4,7 @@
 
 	const additionalRows =
 		data.length < minRows
-			? Array.from(
-					{ length: minRows - data.length },
-					(_, i) => i + data.length,
-				)
+			? Array.from({ length: minRows - data.length }, (_, i) => i + data.length)
 			: [];
 </script>
 

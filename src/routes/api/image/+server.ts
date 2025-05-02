@@ -135,7 +135,7 @@ export async function GET({ fetch, setHeaders }) {
 	drawText(titilliumWebBold, totals[1] + " CONFLICT", 1075, 1075, 14, "white", true);
 
 	// Title
-	drawText(titilliumWebRegular, "Monthly 2025-03: Contested Territory", 50, 40, 28);
+	drawText(titilliumWebRegular, "Monthly 2025-05: Contested Territory", 50, 40, 28);
 	drawText(titilliumWebRegular, "Last updated: " + new Date().toUTCString(), 510, 40, 14);
 
 	console.timeLog("default", "Everything else drawn…");
