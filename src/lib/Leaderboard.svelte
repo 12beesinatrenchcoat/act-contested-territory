@@ -125,6 +125,7 @@
 		border: none;
 		background: inherit;
 		text-align: left;
+		color: inherit;
 	}
 
 	.light .big-score {
