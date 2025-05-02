@@ -1,0 +1,82 @@
+<!-- A wrapped dialog with a nice close button. -->
+
+<script lang="ts">
+	import type { HTMLDialogAttributes } from "svelte/elements";
+	let { children, ...rest }: HTMLDialogAttributes = $props();
+	let element: HTMLDialogElement;
+
+	const close = () => {
+		element.close();
+	};
+
+	const showModal = () => {
+		element.scroll(0, 0);
+		element.showModal();
+	};
+
+	export { close, showModal };
+</script>
+
+<dialog bind:this={element} {...rest}>
+	{@render children?.()}
+
+	<footer>
+		<button onclick={() => close()}>Close</button>
+	</footer>
+</dialog>
+
+<style>
+	/* Dialog animation */
+
+	dialog {
+		transition: opacity 0.25s;
+		width: 75ch;
+		max-width: 96vw;
+		padding: 0 2em;
+
+		background: var(--bg-0);
+		color: var(--fg-1);
+	}
+
+	dialog[open] {
+		animation: open 0.25s forwards;
+	}
+
+	dialog[open]::backdrop {
+		/* Can't animate this, so using box-shadow instead */
+		/* <3 https://stackoverflow.com/a/71764440 */
+		background: transparent;
+	}
+
+	@keyframes open {
+		from {
+			opacity: 0;
+			transform: scale(1.1);
+			box-shadow: 0 0 0 100vw #0000;
+		}
+
+		to {
+			opacity: 1;
+			transform: none;
+			box-shadow: 0 0 0 100vw #0006;
+		}
+	}
+
+	footer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		position: sticky;
+		width: 100%;
+		bottom: 0rem;
+		margin: 1em 0 0 0;
+	}
+
+	footer > button {
+		flex-grow: 1;
+		padding: 1ch;
+		margin: 0 1em;
+		border: none;
+		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
+	}
+</style>

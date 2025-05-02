@@ -12,7 +12,7 @@
 	<thead>
 		<tr>
 			<th>#</th>
-			<th>Player</th>
+			<th style="max-width: 16ch;">Player</th>
 			<th style="width: 10.5ch;">Score</th>
 		</tr>
 	</thead>
@@ -50,7 +50,9 @@
 <style>
 	table {
 		border-collapse: collapse;
-		margin-right: 0.5rem;
+		display: table;
+		table-layout: auto;
+		width: 100%;
 	}
 
 	thead {

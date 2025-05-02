@@ -1,8 +1,12 @@
 <script lang="ts">
 	import LeaderboardTable from "./LeaderboardTable.svelte";
 	import formatScore from "$lib/formatScore";
+	import Dialog from "./Dialog.svelte";
 
-	let leaderboardDialog: HTMLDialogElement;
+	let dialogInstance: Dialog;
+
+	// Used on mobile devices where there's only enough width for one leaderboard
+	let displayedLeaderboard = $state(0);
 
 	let { selectedIndex, selectedName, selectedValues, leaderboards, close } =
 		$props();
@@ -17,52 +21,63 @@
 
 	$effect(() => {
 		if (selectedName) {
-			leaderboardDialog.showModal();
-			leaderboardDialog.scroll(0, 0);
+			dialogInstance.showModal();
 		} else {
-			leaderboardDialog.close();
+			dialogInstance.close();
 		}
 	});
 </script>
 
-<dialog bind:this={leaderboardDialog} onclose={() => close()}>
-	<div id="leaderboard">
-		{#if selectedIndex && selectedName}
-			<div id="leaderboard-main">
-				<h1>
-					{selectedName}
-				</h1>
+<Dialog bind:this={dialogInstance} onclose={() => close()}>
+	{#if selectedIndex && selectedName}
+		<h1>{selectedName}</h1>
 
-				<div class="light">
-					<h2>Light</h2>
-					<div
-						class="big-score"
-						style={"font-weight:" +
-							bigScoreWeight(selectedValues[2], selectedValues[3])}
-					>
-						{formatScore(selectedValues[2])}
-					</div>
+		<div id="leaderboard-headers">
+			<button class="light" onclick={() => (displayedLeaderboard = 0)}>
+				<h2 class={!displayedLeaderboard ? "active-leaderboard" : ""}>Light</h2>
+				<div
+					class="big-score"
+					style={"font-weight:" +
+						bigScoreWeight(selectedValues[2], selectedValues[3])}
+				>
+					{formatScore(selectedValues[2])}
 				</div>
+			</button>
 
-				<div class="conflict">
-					<h2>Conflict</h2>
-					<div
-						class="big-score"
-						style={"font-weight:" +
-							bigScoreWeight(selectedValues[3], selectedValues[2])}
-					>
-						{formatScore(selectedValues[3])}
-					</div>
+			<button class="conflict" onclick={() => (displayedLeaderboard = 1)}>
+				<h2 class={displayedLeaderboard ? "active-leaderboard" : ""}>
+					Conflict
+				</h2>
+				<div
+					class="big-score"
+					style={"font-weight:" +
+						bigScoreWeight(selectedValues[3], selectedValues[2])}
+				>
+					{formatScore(selectedValues[3])}
 				</div>
+			</button>
+		</div>
 
-				{#if leaderboards[selectedName][0].length === 0 && leaderboards[selectedName][1].length === 0}
-					<p style="grid-column: span 2">Chart is unplayed!</p>
-				{:else}
+		{#if leaderboards[selectedName][0].length === 0 && leaderboards[selectedName][1].length === 0}
+			<p>Chart is unplayed…</p>
+		{:else}
+			<div id="leaderboard-tables">
+				<LeaderboardTable
+					data={leaderboards[selectedName][0]}
+					scoreHighlighting={true}
+				/>
+				<LeaderboardTable
+					data={leaderboards[selectedName][1]}
+					scoreHighlighting={true}
+				/>
+			</div>
+			<div id="leaderboard-tables-mobile">
+				{#if displayedLeaderboard === 0}
 					<LeaderboardTable
 						data={leaderboards[selectedName][0]}
 						scoreHighlighting={true}
 					/>
-
+				{:else}
 					<LeaderboardTable
 						data={leaderboards[selectedName][1]}
 						scoreHighlighting={true}
@@ -70,38 +85,31 @@
 				{/if}
 			</div>
 		{/if}
-
-		<footer>
-			<button onclick={() => leaderboardDialog.close()}>Close</button>
-		</footer>
-	</div>
-</dialog>
+	{/if}
+</Dialog>
 
 <style>
-	dialog {
-		padding: 0 1rem;
+	* {
+		overflow: none;
 	}
 
-	#leaderboard {
-		overflow-y: clip;
+	#leaderboard-headers {
+		position: sticky;
+		top: -1.5em;
+		background: linear-gradient(var(--bg-0) 50%, #fff0);
 	}
 
-	#leaderboard-main {
+	#leaderboard-headers,
+	#leaderboard-tables {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1ch;
+		justify-content: center;
+		align-content: center;
 	}
 
-	#leaderboard-main > h1 {
-		grid-column: span 2;
-		max-width: 28ch;
-		margin: 0.5em 1ch 0.1em 0;
-	}
-
-	#leaderboard-main div:has(.big-score) {
-		position: sticky;
-		top: 0;
-		width: 100%;
-		background: linear-gradient(var(--bg-0) 50%, #fff0);
+	#leaderboard-tables-mobile {
+		display: none;
 	}
 
 	.big-score {
@@ -112,6 +120,13 @@
 		margin: 0 1rem 0 0;
 	}
 
+	button.light,
+	button.conflict {
+		border: none;
+		background: inherit;
+		text-align: left;
+	}
+
 	.light .big-score {
 		color: var(--light-2);
 	}
@@ -120,22 +135,17 @@
 		color: var(--conflict-2);
 	}
 
-	footer {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		position: sticky;
-		width: 100%;
-		bottom: 0rem;
-		margin: 1em 0 0;
-		background: linear-gradient(#fff0, var(--bg-0) 50%);
-	}
+	@media (max-width: 550px) {
+		h2.active-leaderboard::after {
+			content: "◆";
+		}
 
-	footer > button {
-		flex-grow: 1;
-		padding: 1ch;
-		margin: 0 -0.5em;
-		border: none;
-		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
+		#leaderboard-tables {
+			display: none;
+		}
+
+		#leaderboard-tables-mobile {
+			display: block;
+		}
 	}
 </style>
