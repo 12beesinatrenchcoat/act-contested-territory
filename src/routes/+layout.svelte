@@ -48,7 +48,6 @@
 		right: 0;
 		z-index: 99;
 		background: var(--bg-2);
-		backdrop-filter: blur(12px);
 		flex-wrap: wrap;
 	}
 

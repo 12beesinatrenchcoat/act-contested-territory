@@ -75,13 +75,11 @@
 		font-weight: 700;
 		color: #fff;
 		text-shadow: none;
-		filter: none;
 		z-index: 2;
 	}
 
 	.tile:not(.unhoverable):hover {
 		transform: scale(1.15);
-		filter: brightness(1.05);
 		box-shadow: 0 0 4ch 0.5ch var(--shadow);
 		z-index: 1;
 		cursor: pointer;
@@ -103,10 +101,13 @@
 		background: var(--bg-3);
 	}
 
+	.tile.undiscovered {
+		opacity: 0.75;
+	}
+
 	.tile.undiscovered > p {
 		color: var(--fg-2);
 		text-shadow: none;
-		filter: none;
 	}
 
 	.tile-title {

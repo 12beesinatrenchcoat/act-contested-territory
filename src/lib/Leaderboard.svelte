@@ -93,9 +93,13 @@
 		overflow: none;
 	}
 
+	h1 {
+		margin: 0.5em 0 0;
+	}
+
 	#leaderboard-headers {
 		position: sticky;
-		top: -1.5em;
+		top: -1em;
 		background: linear-gradient(var(--bg-0) 50%, #fff0);
 	}
 

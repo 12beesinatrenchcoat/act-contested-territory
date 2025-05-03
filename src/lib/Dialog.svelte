@@ -69,7 +69,7 @@
 		position: sticky;
 		width: 100%;
 		bottom: 0rem;
-		margin: 1em 0 0 0;
+		margin: 1.5em 0 0 0;
 	}
 
 	footer > button {
@@ -78,5 +78,37 @@
 		margin: 0 1em;
 		border: none;
 		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
+	}
+
+	footer::before {
+		content: "";
+		height: 1.5em;
+		position: absolute;
+		left: -2em;
+		right: -2em;
+		bottom: 0;
+		background: linear-gradient(
+			-45deg,
+			#0000 10%,
+			var(--fg-3) 10%,
+			var(--fg-3) 20%,
+			#0000 20%,
+			#0000 30%,
+			var(--fg-3) 30%,
+			var(--fg-3) 40%,
+			#0000 40%,
+			#0000 50%,
+			var(--fg-3) 50%,
+			var(--fg-3) 60%,
+			#0000 60%,
+			#0000 70%,
+			var(--fg-3) 70%,
+			var(--fg-3) 80%,
+			#0000 80%,
+			#0000 90%,
+			var(--fg-3) 90%
+		);
+		background-size: 1em;
+		opacity: 0.33;
 	}
 </style>
