@@ -83,6 +83,20 @@ a {
 	color: inherit;
 }
 
+button {
+	background: var(--bg-3);
+	color: var(--fg-1);
+	border: none;
+
+	&:hover {
+		background: var(--bg-3) linear-gradient(#1113);
+	}
+
+	&:active {
+		background: var(--bg-3) linear-gradient(#1116);
+	}
+}
+
 [data-animations="false"] {
 
 	*,

@@ -56,17 +56,6 @@
 		height: auto;
 		margin: -0.25rem;
 		padding: 0.25rem 0.5rem;
-		background: var(--bg-3);
-		color: var(--fg-1);
-		border: none;
-
-		&:hover {
-			background: var(--bg-3) linear-gradient(#0003);
-		}
-
-		&:active {
-			background: var(--bg-3) linear-gradient(#0006);
-		}
 	}
 
 	#ends-in {
