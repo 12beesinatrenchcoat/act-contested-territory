@@ -22,14 +22,59 @@
 </script>
 
 <header>
-	<span>ACT Monthly 2025-05: Contested Territory</span>
+	<span>
+		<!-- Why use JS when you can do slightly cursed things with CSS (this isn't really that cursed) -->
+		<input type="checkbox" id="dropdown-check" />
+		<label for="dropdown-check">Monthly 2025-05: Contested Territory</label>
+		<div id="dropdown">
+			<blockquote>In a desperate conflict with a ruthless enemy…</blockquote>
+			<p>
+				The May 2025 monthly for <strike>InFalsus</strike>
+				<a href="https://discord.gg/AWpMV67ud6">Arcaea Community Tournaments</a>
+				(Discord).
+				<span class="smol">we haven't run a tournament in a while, huh?</span>
+			</p>
+			<p>
+				Claim tiles for your team by setting scores on the specified charts.<br
+				/>
+				Control of a tile is determined by:
+			</p>
+			<ol>
+				<li>Whichever team leads by over 100'000 score</li>
+				<li>
+					If neither team leads by 100'000 score, whichever team has the highest
+					individual score
+				</li>
+			</ol>
+			<p>
+				There's more details in the announcement message. Also items. And other
+				stuff. Best of luck~
+			</p>
+			<p>
+				Arcaea Community Tournaments is neither affiliated nor endorsed by
+				lowiro.
+			</p>
+
+			<hr />
+
+			<span id="dropdown-end">
+				<span class="ends-in"
+					>{timeUntilEnd > 0
+						? "Ends in: " + timeUntilEndString
+						: "Monthly has ended!"}</span
+				>
+				<button onclick={() => settingsInstance.showModal()}>Settings</button>
+			</span>
+		</div>
+	</span>
+
 	<button id="settings-button" onclick={() => settingsInstance.showModal()}
 		>Settings</button
 	>
-	<span id="ends-in"
+	<span class="ends-in"
 		>{timeUntilEnd > 0
-			? "Monthly ends in: " + timeUntilEndString
-			: "Monthly is over!"}</span
+			? "Ends in: " + timeUntilEndString
+			: "Monthly has ended!"}</span
 	>
 </header>
 
@@ -46,9 +91,79 @@
 		top: 0;
 		left: 0;
 		right: 0;
-		z-index: 99;
+		z-index: 100;
 		background: var(--bg-2);
-		flex-wrap: wrap;
+	}
+
+	#dropdown-check {
+		appearance: initial;
+		background: inherit;
+		border: none;
+		width: 1ch;
+		margin: 0 1ch 0 0;
+
+		&::after {
+			content: "▼";
+			display: inline-block;
+			transition: 0.16s;
+		}
+
+		&:checked::after {
+			scale: 1 -1;
+		}
+	}
+
+	#dropdown {
+		display: none;
+		position: absolute;
+		background: var(--bg-3);
+		left: 0;
+		padding: 0.5em 1em;
+
+		& > * {
+			margin: 0;
+		}
+
+		& > * + * {
+			margin-top: 0.5em;
+		}
+	}
+
+	input,
+	label {
+		user-select: none;
+		cursor: pointer;
+	}
+
+	#dropdown-check:checked + label + #dropdown {
+		display: block;
+	}
+
+	@media (max-width: 450px) {
+		#dropdown > hr {
+			display: block;
+		}
+
+		#dropdown > #dropdown-end {
+			display: flex;
+			flex-direction: row;
+			justify-content: space-between;
+		}
+
+		header > #settings-button {
+			display: none;
+		}
+	}
+
+	@media (max-width: 400px) {
+		header > .ends-in {
+			display: none;
+		}
+	}
+
+	hr,
+	#dropdown-end {
+		display: none;
 	}
 
 	#settings-button {
@@ -57,8 +172,7 @@
 		padding: 0.25rem 0.5rem;
 	}
 
-	#ends-in {
-		min-width: 26ch;
+	header > .ends-in {
 		text-align: right;
 	}
 </style>
