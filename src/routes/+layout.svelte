@@ -116,8 +116,9 @@
 	#dropdown {
 		display: none;
 		position: absolute;
-		background: var(--bg-3);
+		background: var(--bg-0);
 		left: 0;
+		top: 100%;
 		padding: 0.5em 1em;
 
 		& > * {
