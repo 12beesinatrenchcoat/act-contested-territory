@@ -53,9 +53,7 @@
 		position: relative;
 
 		font-size: calc(1em * var(--scale, 1));
-		transition:
-			transform 0.15s,
-			box-shadow 0.15s;
+		transition: transform 0.15s;
 	}
 
 	p {
@@ -80,9 +78,22 @@
 
 	.tile:not(.unhoverable):hover {
 		transform: scale(1.15);
-		box-shadow: 0 0 4ch 0.5ch var(--shadow);
 		z-index: 1;
 		cursor: pointer;
+	}
+
+	.tile:not(.unhoverable)::after {
+		content: "";
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		box-shadow: 0 0 4ch 0.5ch var(--shadow);
+		opacity: 0;
+		transition: opacity 0.15s;
+	}
+
+	.tile:not(.unhoverable):hover::after {
+		opacity: 1;
 	}
 
 	.tile.unhoverable:hover,

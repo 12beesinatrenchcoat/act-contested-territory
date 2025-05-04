@@ -43,28 +43,30 @@
 	}
 
 	dialog[open]::backdrop {
-		/* Can't animate this, so using box-shadow instead */
-		/* <3 https://stackoverflow.com/a/71764440 */
-		background: transparent;
+		background: #0006;
+		animation: open-backdrop 0.25s forwards;
 	}
 
 	@keyframes open {
 		from {
 			opacity: 0;
 			transform: scale(1.1);
-			box-shadow: 0 0 0 100vw #0000;
 		}
 
 		to {
 			opacity: 1;
 			transform: none;
-			box-shadow: 0 0 0 100vw #0006;
 		}
 	}
 
-	@keyframes slide-up {
+	@keyframes open-backdrop {
 		from {
 			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
 			transform: translateY(100%);
 		}
 

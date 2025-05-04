@@ -128,11 +128,9 @@ ol {
 		transition: all 0s !important;
 		animation: none !important;
 	}
-}
 
-[data-animations="false"] {
 	dialog[open]::backdrop {
-		background: #0006 !important;
+		animation: none !important;
 	}
 }
 
