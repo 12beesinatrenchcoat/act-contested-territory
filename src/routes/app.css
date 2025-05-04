@@ -1,4 +1,5 @@
 @import url("./reset.css");
+@import url("./inputs.css");
 
 :root {
 	--conflict-1: #ae90fb;
@@ -136,6 +137,7 @@ ol {
 }
 
 .selectable {
+	-webkit-user-select: all;
 	user-select: all;
 	background: var(--bg-2);
 }

@@ -1,0 +1,83 @@
+label,
+label>input {
+	cursor: pointer;
+}
+
+label {
+	display: inline-flex;
+	flex-direction: row;
+	justify-content: start;
+	align-items: center;
+}
+
+input[type=radio],
+input[type=checkbox] {
+	-webkit-appearance: none;
+	appearance: none;
+
+	width: 1em;
+	height: 1em;
+	background: var(--bg-3);
+	clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+
+	margin: 0 0.5ch;
+
+	transition: 0.16s;
+
+	&:checked {
+		background: var(--green);
+		transform: rotate(90deg);
+	}
+}
+
+/* And then this thing. */
+input[type=range] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	background: transparent;
+	cursor: pointer;
+	margin: 0 0.5ch;
+
+	&::focus {
+		outline: none;
+	}
+
+	&+* {
+		margin: 0 0.5ch;
+		min-width: 3.5ch;
+	}
+}
+
+input[type=range]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	height: 1em;
+	width: 1em;
+	background: var(--fg-1);
+	cursor: pointer;
+	margin-top: auto;
+	clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+
+input[type=range]::-moz-range-thumb {
+	height: 1em;
+	width: 1em;
+	background: var(--fg-1);
+	cursor: pointer;
+	margin-top: auto;
+	clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+	width: 100%;
+	height: 1em;
+	background: var(--bg-3);
+	clip-path: polygon(0.5em 0, calc(100% - 0.5em) 0, 100% 50%, calc(100% - 0.5em) 100%, 0.5em 100%, 0 50%);
+}
+
+input[type=range]::-moz-range-track {
+	width: 100%;
+	height: 1em;
+	background: var(--bg-3);
+	clip-path: polygon(0.5em 0, calc(100% - 0.5em) 0, 100% 50%, calc(100% - 0.5em) 100%, 0.5em 100%, 0 50%);
+}

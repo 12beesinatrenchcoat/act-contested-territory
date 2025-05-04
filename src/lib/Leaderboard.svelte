@@ -130,6 +130,7 @@
 		background: inherit;
 		text-align: left;
 		color: inherit;
+		outline: none;
 	}
 
 	.light .big-score {
@@ -143,6 +144,7 @@
 	@media (max-width: 550px) {
 		h2.active-leaderboard::after {
 			content: "◆";
+			margin-left: 0.5ch;
 		}
 
 		#leaderboard-tables {

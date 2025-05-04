@@ -78,7 +78,7 @@
 		<p>
 			How de{theme}ful!
 		</p>
-		<p>
+		<span>
 			<label>
 				<input type="radio" name="theme" value="light" bind:group={theme} />
 				Light
@@ -91,7 +91,7 @@
 				<input type="radio" name="theme" value="system" bind:group={theme} />
 				System
 			</label>
-		</p>
+		</span>
 	</fieldset>
 
 	<fieldset>
@@ -107,7 +107,9 @@
 				max="1.5"
 				step="0.05"
 			/>
-			{scale.toFixed(2)}x
+			<span>
+				{scale.toFixed(2)}x
+			</span>
 		</span>
 	</fieldset>
 
@@ -116,7 +118,9 @@
 		<label>
 			Animations
 			<input type="checkbox" name="animations" bind:checked={animations} />
-			{animations ? "Enabled" : "Disabled"}
+			<span>
+				{animations ? "Enabled" : "Disabled"}
+			</span>
 		</label>
 
 		<div>
@@ -129,7 +133,9 @@
 					step="1"
 					bind:value={bumpscosityIndex}
 				/>
-				{bumpscosityValues[bumpscosityIndex]}
+				<span>
+					{bumpscosityValues[bumpscosityIndex]}
+				</span>
 			</label>
 		</div>
 	</fieldset>
@@ -140,11 +146,15 @@
 		margin: 0;
 	}
 
-	fieldset + fieldset {
-		margin-top: 1em;
+	label {
+		margin: 0.25em 0;
 	}
 
-	input[type="range"] {
-		margin: 0 0.5ch;
+	span > label:first-child > input[type="radio"] {
+		margin-left: 0;
+	}
+
+	fieldset + fieldset {
+		margin-top: 1em;
 	}
 </style>

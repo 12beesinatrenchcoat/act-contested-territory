@@ -62,6 +62,18 @@
 		}
 	}
 
+	@keyframes slide-up {
+		from {
+			opacity: 0;
+			transform: translateY(100%);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
 	footer {
 		display: flex;
 		justify-content: space-between;
@@ -78,6 +90,10 @@
 		margin: 0 1em;
 		border: none;
 		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
+	}
+
+	dialog[open] > footer {
+		animation: slide-up 0.33s forwards ease-out;
 	}
 
 	footer::before {

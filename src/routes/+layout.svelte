@@ -42,8 +42,8 @@
 			<ol>
 				<li>Whichever team leads by over 100'000 score</li>
 				<li>
-					If neither team leads by 100'000 score, whichever team has the highest
-					individual score
+					If neither team leads by over 100'000 score, whichever team has the
+					highest individual score
 				</li>
 			</ol>
 			<p>
@@ -92,6 +92,7 @@
 		right: 0;
 		z-index: 100;
 		background: var(--bg-2);
+		color: var(--fg-1);
 	}
 
 	#dropdown-check {
@@ -100,11 +101,17 @@
 		border: none;
 		width: 1ch;
 		margin: 0 1ch 0 0;
+		clip-path: none;
+
+		&:checked {
+			transform: none;
+		}
 
 		&::after {
 			content: "▼";
 			display: inline-block;
 			transition: 0.16s;
+			color: var(--fg-1);
 		}
 
 		&:checked::after {
@@ -131,6 +138,7 @@
 
 	input,
 	label {
+		-webkit-user-select: none;
 		user-select: none;
 		cursor: pointer;
 	}

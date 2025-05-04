@@ -93,6 +93,7 @@
 	.tile:hover > p {
 		display: block;
 		z-index: 100;
+		-webkit-user-select: none;
 		user-select: none;
 	}
 
