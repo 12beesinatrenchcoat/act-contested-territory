@@ -75,8 +75,10 @@ export async function GET({ fetch, setHeaders }) {
 
 			images.push(image);
 		} else {
-			ctx.fillStyle = "darkgrey";
-			ctx.fillRect(x, y, 100, 100);
+			if (map[i][0]) {
+				ctx.fillStyle = "darkgrey";
+				ctx.fillRect(x, y, 100, 100);
+			}
 		}
 	}
 
@@ -111,7 +113,7 @@ export async function GET({ fetch, setHeaders }) {
 			}
 
 		} else {
-			if (map[i][0] !== "???") {
+			if (map[i][0] !== "???" && map[i][0]) {
 				ctx.fillStyle = "#fffb";
 				ctx.fillRect(x, y + 80, 100, 20);
 				drawText(exo, formatScore(map[i][4], true), x + 4, y + 94, 14, "black");
