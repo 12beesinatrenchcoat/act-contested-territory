@@ -17,7 +17,7 @@ input[type=checkbox] {
 
 	width: 1em;
 	height: 1em;
-	background: var(--bg-3);
+	background: var(--bg-2);
 	clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
 
 	margin: 0 0.5ch;
@@ -71,13 +71,13 @@ input[type=range]::-moz-range-thumb {
 input[type=range]::-webkit-slider-runnable-track {
 	width: 100%;
 	height: 1em;
-	background: var(--bg-3);
+	background: var(--bg-2);
 	clip-path: polygon(0.5em 0, calc(100% - 0.5em) 0, 100% 50%, calc(100% - 0.5em) 100%, 0.5em 100%, 0 50%);
 }
 
 input[type=range]::-moz-range-track {
 	width: 100%;
 	height: 1em;
-	background: var(--bg-3);
+	background: var(--bg-2);
 	clip-path: polygon(0.5em 0, calc(100% - 0.5em) 0, 100% 50%, calc(100% - 0.5em) 100%, 0.5em 100%, 0 50%);
 }

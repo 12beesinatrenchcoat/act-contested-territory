@@ -32,6 +32,7 @@
 		transition: opacity 0.25s;
 		width: 75ch;
 		max-width: 96vw;
+		min-height: 18em;
 		padding: 0 2em;
 
 		background: var(--bg-0);
@@ -67,12 +68,16 @@
 			opacity: 1;
 		}
 	}
+
+	@keyframes slide-up {
+		from {
+			opacity: 0.5;
 			transform: translateY(100%);
 		}
 
 		to {
 			opacity: 1;
-			transform: translateY(0);
+			transform: translateY(1px);
 		}
 	}
 
@@ -81,8 +86,10 @@
 		justify-content: space-between;
 		align-items: center;
 		position: sticky;
+		overflow: visible clip;
 		width: 100%;
-		bottom: 0rem;
+		top: 18em;
+		bottom: 0;
 		margin: 1.5em 0 0 0;
 	}
 
@@ -94,8 +101,8 @@
 		clip-path: polygon(1em 0, calc(100% - 1em) 0, 100% 100%, 0 100%);
 	}
 
-	dialog[open] > footer {
-		animation: slide-up 0.33s forwards ease-out;
+	dialog[open] > footer > button {
+		animation: slide-up 0.33s forwards;
 	}
 
 	footer::before {
@@ -128,5 +135,10 @@
 		);
 		background-size: 1em;
 		opacity: 0.33;
+
+		/* Prevents flash of clipped overflow in Safari. I do not understand this. */
+		transition: none;
+		-webkit-transform: translate3d(0, 0, 0);
+		transform: translate3d(0, 0, 0);
 	}
 </style>
