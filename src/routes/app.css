@@ -40,8 +40,6 @@
 	--shadow: #000c;
 }
 
-
-
 * {
 	scrollbar-width: thin;
 	scrollbar-color: var(--fg-2) var(--bg-2);

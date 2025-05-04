@@ -90,6 +90,6 @@
 		grid-template-columns: repeat(9, calc(128px * var(--scale, 1)));
 		gap: 0.1rem;
 		padding: 4.5em;
-		overflow: scroll auto;
+		overflow: auto;
 	}
 </style>
