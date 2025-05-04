@@ -47,8 +47,7 @@
 				</li>
 			</ol>
 			<p>
-				There's more details in the announcement message. Also items. And other
-				stuff. Best of luck~
+				There's more details in the announcement message. Probably. Have fun~
 			</p>
 			<p>
 				Arcaea Community Tournaments is neither affiliated nor endorsed by
