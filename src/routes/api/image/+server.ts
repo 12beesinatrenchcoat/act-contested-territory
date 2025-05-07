@@ -13,6 +13,11 @@ const colors = {
 	light1: "#17b6f8",
 	light2: "#209bdd",
 	light3: "#122c6f",
+
+
+	FTR: "#8840bf",
+	ETR: "#937dd4",
+	BYD: "#d92f00",
 }
 
 const SCALE = 2.0;
@@ -106,19 +111,28 @@ export async function GET({ fetch, setHeaders }) {
 			ctx.fillRect(x, y, 100, 100);
 			ctx.strokeRect(x, y, 100, 100);
 
-			// Control + delta
+			// Control + score delta, don't draw neutral
 			drawText(titilliumWebBold, map[i][5].toUpperCase(), x + 4, y + 18, 18, "white");
 			if (map[i][0] !== "LIGHT" && map[i][0] !== "CONFLICT") {
-				drawText(exo, formatScore(map[i][4], true), x + 4, y + 94, 14, "white");
+				drawText(exo, formatScore(map[i][4], true), x + 4, y + 32, 13, "white");
 			}
+		}
 
-		} else {
-			if (map[i][0] !== "???" && map[i][0]) {
-				ctx.fillStyle = "#fffb";
-				ctx.fillRect(x, y + 80, 100, 20);
-				drawText(exo, formatScore(map[i][4], true), x + 4, y + 94, 14, "black");
-			}
-			// Tile is neutral
+		// Difficulty (what the hell is this conditional)
+		if (map[i][0] && map[i][0] !== "LIGHT" && map[i][0] !== "CONFLICT" && map[i][0] !== "???") {
+			const difficulty = map[i][0].slice(-4, -1);
+
+			if (difficulty !== "FTR" && difficulty !== "ETR" && difficulty !== "BYD") {
+				console.log(difficulty);
+				throw new Error("Difficulty not one of 'FTR', 'ETR', or 'BYD'");
+			};
+
+			// BYD is slightly wider than FTR and ETR
+			const lengthModifier = difficulty === "BYD" ? 1 : 0;
+
+			ctx.fillStyle = colors[difficulty];
+			ctx.fillRect(x + 68 - lengthModifier, y + 82, 30 + lengthModifier, 16);
+			drawText(titilliumWebBold, difficulty, x + 95, y + 95, 14, "white", true);
 		}
 	}
 
@@ -128,6 +142,8 @@ export async function GET({ fetch, setHeaders }) {
 		1080 - Math.max(totals[1] / 81 * 1080, 100)
 	];
 
+	ctx.fillStyle = "darkgrey";
+	ctx.fillRect(0, 1060, canvas.width, 20);
 	ctx.fillStyle = colors.light2;
 	ctx.fillRect(0, 1060, cutoffs[0], 20);
 	ctx.fillStyle = colors.conflict2;
