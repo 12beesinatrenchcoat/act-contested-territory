@@ -9,22 +9,24 @@
 </script>
 
 {#if ["LIGHT", "CONFLICT", ""].includes(tile)}
-	<div id={index} class={"tile base unhoverable " + tile.toLowerCase()}>
-		<p>{tile}</p>
-	</div>
+	<!-- The bases. -->
+	<div id={index} class={"tile base unhoverable " + tile.toLowerCase()}></div>
 {:else if tile === "???"}
+	<!-- Undiscovered tile.-->
 	<div id={index} class="tile undiscovered">
-		<p>{tile}</p>
+		<p>???</p>
 	</div>
 {:else}
+	<!-- An actual song. -->
 	{@const title = tile.substring(0, tile.length - 6)}
-	{@const difficulty = tile.slice(-5)}
+	{@const difficulty = tile.slice(-5).slice(1, 4)}
 	<button
 		id={index}
 		class={"tile " + control}
 		onclick={() => open(index, tile)}
 	>
-		<p class="tile-title">{title} {difficulty}</p>
+		<!-- Always displayed -->
+		<p class="difficulty {difficulty.toLowerCase()}">{difficulty}</p>
 		<Image
 			src={image}
 			alt={tile}
@@ -34,7 +36,9 @@
 			{breakpoints}
 			priority
 		/>
-		<p class="tile-score">{formatScore(scoreDelta, true)}</p>
+		<!-- Only displayed on hover -->
+		<p class="title">{title} [{difficulty}]</p>
+		<p class="score">{formatScore(scoreDelta, true)}</p>
 	</button>
 {/if}
 
@@ -54,6 +58,73 @@
 
 		font-size: calc(1em * var(--scale, 1));
 		transition: transform 0.15s;
+
+		&:before,
+		&:after {
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 0;
+			bottom: 0;
+			text-align: left;
+			padding: 0.2rch;
+			font-size: 1.15em;
+			font-weight: bold;
+			color: white;
+			transition: opacity 0.15s;
+		}
+
+		&:before {
+			content: "";
+			box-shadow: 0 0 2em 0.5em #000;
+			opacity: 0;
+		}
+
+		&:hover:before {
+			opacity: 0.5;
+		}
+
+		&:hover:after {
+			opacity: 0.2;
+		}
+	}
+
+	.tile.undiscovered {
+		cursor: not-allowed !important;
+	}
+
+	.tile:not(.unhoverable):hover {
+		transform: scale(1.15);
+		z-index: 9;
+		cursor: pointer;
+	}
+
+	.tile.unhoverable:hover {
+		&:before,
+		&:after {
+			display: none !important;
+			opacity: 0 !important;
+		}
+	}
+
+	.tile.conflict {
+		background: var(--conflict-1);
+
+		&:after {
+			border: 0.3em solid var(--conflict-2);
+			background: var(--conflict-2t);
+			content: "CONFLICT";
+		}
+	}
+
+	.tile.light {
+		background: var(--light-1);
+
+		&:after {
+			border: 0.3em solid var(--light-2);
+			background: var(--light-2t);
+			content: "LIGHT";
+		}
 	}
 
 	p {
@@ -62,140 +133,50 @@
 		width: max-content;
 		display: none;
 		pointer-events: none;
-		text-shadow: 1px 1px 2px #000;
+		text-shadow: 1px 1px 3px #000;
+		font-size: 1.15em;
 		color: white;
 	}
 
-	.base p {
+	.tile:hover p {
 		display: block;
-		z-index: 20;
-		font-size: 150%;
-		font-weight: 700;
-		color: #fff;
+	}
+
+	.difficulty {
+		display: block !important;
+		right: 0;
+		bottom: 0;
+		padding: 0.2ch 0.2ch 0.2ch 1ch;
+		clip-path: polygon(0.8ch 0, 100% 0, 100% 100%, 0 100%);
+		z-index: 8;
+
+		font-size: 1em;
+		font-weight: bold;
 		text-shadow: none;
-		z-index: 2;
+
+		&.ftr {
+			background: var(--ftr);
+		}
+
+		&.etr {
+			background: var(--etr);
+		}
+
+		&.byd {
+			background: var(--byd);
+		}
 	}
 
-	.tile:not(.unhoverable):hover {
-		transform: scale(1.15);
-		z-index: 1;
-		cursor: pointer;
+	.title {
+		bottom: calc(100% + 0.1em);
 	}
 
-	.tile:not(.unhoverable)::after {
-		content: "";
-		position: absolute;
-		width: 100%;
-		height: 100%;
-		box-shadow: 0 0 4ch 0.5ch var(--shadow);
-		opacity: 0;
-		transition: opacity 0.15s;
-	}
-
-	.tile:not(.unhoverable):hover::after {
-		opacity: 1;
-	}
-
-	.tile.unhoverable:hover,
-	.tile.undiscovered:hover {
-		cursor: default;
-	}
-
-	.tile:hover > p {
-		display: block;
-		z-index: 100;
-		-webkit-user-select: none;
-		user-select: none;
-	}
-
-	.tile.neutral,
-	.tile.undiscovered {
-		background: var(--bg-3);
-	}
-
-	.tile.undiscovered {
-		opacity: 0.75;
-	}
-
-	.tile.undiscovered > p {
-		color: var(--fg-2);
-		text-shadow: none;
-	}
-
-	.tile-title {
-		top: -1.25em;
-	}
-
-	.tile-score {
-		bottom: -1.25em;
+	.score {
+		bottom: -1.2em;
 		font-family: "Exo", monospace;
 	}
 
-	.light {
-		border: 0.25rem solid var(--light-1);
-	}
-
-	.conflict {
-		border: 0.25rem solid var(--conflict-1);
-	}
-
-	.neutral {
-		border: none;
-	}
-
-	.light::before,
-	.light::after,
-	.conflict::before,
-	.conflict::after {
-		display: flex;
-		position: absolute;
-		content: "";
-		left: 0;
-		right: 0;
-		top: 0;
-		bottom: 0;
-		z-index: 0;
-	}
-
-	.light:hover::before,
-	.light:hover::after,
-	.conflict:hover::before,
-	.conflict:hover::after {
-		opacity: 0.15;
-		transition: opacity 0.33s;
-	}
-
-	.light,
-	.light::before {
-		background: var(--light-2);
-	}
-
-	.conflict,
-	.conflict::before {
-		background: var(--conflict-3);
-	}
-
-	.light::before,
-	.conflict::before {
-		opacity: 0.616;
-	}
-
-	.light::after,
-	.conflict::after {
-		font-weight: 700;
-		color: white;
-	}
-
-	.light:not(.base)::after {
-		margin-left: 0.25ch;
-		content: "LIGHT";
-		text-align: left;
-	}
-
-	.conflict:not(.base)::after {
-		margin-right: 0.25ch;
-		content: "CONFLICT";
-		justify-content: end;
-		align-items: end;
+	.tile.undiscovered {
+		background: var(--bg-2);
 	}
 </style>

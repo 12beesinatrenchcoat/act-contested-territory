@@ -4,10 +4,12 @@
 :root {
 	--conflict-1: #ae90fb;
 	--conflict-2: #9168cd;
+	--conflict-2t: #9168cd92;
 	--conflict-3: #421173;
 
 	--light-1: #17b6f8;
 	--light-2: #209bdd;
+	--light-2t: #209bdd92;
 	--light-3: #122c6f;
 
 
@@ -15,6 +17,10 @@
 	--purple: var(--conflict-2);
 	--green: #3fc272;
 	--red: #d92f00;
+
+	--ftr: hsl(274, 50%, 50%);
+	--etr: hsl(255, 50%, 66%);
+	--byd: var(--red);
 
 	--fg-1: black;
 	--fg-2: #333;
