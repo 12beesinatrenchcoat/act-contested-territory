@@ -4,6 +4,7 @@ export default function (score: number, sign = false) {
 		maximumFractionDigits: 0,
 		signDisplay: sign ? "always" : "never"
 	})
-	.format(score)
-	.replaceAll(",", "'");
+		.format(score)
+		.slice(score === 0 ? 1 : 0)
+		.replaceAll(",", "'");
 }
