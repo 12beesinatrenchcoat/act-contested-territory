@@ -35,17 +35,14 @@
 				<span class="smol">we haven't run a tournament in a while, huh?</span>
 			</p>
 			<p>
-				Claim tiles for your team by setting scores on the specified charts.<br
-				/>
-				Control of a tile is determined by:
+				Claim tiles for your team by setting scores on the specified charts.
+				<br />
+				A team's total score must beat the other team's total score by 100'000 to
+				control the tile. (The difference required decreases by 5'000 for each play
+				on the tile, with a minimum of 5'000.) If neither team beats the other, the
+				tile is considered neutral.
 			</p>
-			<ol>
-				<li>Whichever team leads by over 100'000 score</li>
-				<li>
-					If neither team leads by over 100'000 score, whichever team has the
-					highest individual score
-				</li>
-			</ol>
+
 			<p>
 				There's more details in the announcement message. Probably. Have fun~
 			</p>
