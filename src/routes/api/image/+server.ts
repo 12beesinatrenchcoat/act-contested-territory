@@ -136,6 +136,14 @@ export async function GET({ fetch, setHeaders }) {
 		}
 	}
 
+	const chicken = loadImage("https://assets.glasseater.moe/chicken.png")
+		.then(img => {
+			ctx.drawImage(img, 0, 800, 204, 320);
+			console.timeLog("default", "chicken unleashed");
+		});
+
+	await chicken;
+
 	// Bottom Scorebar
 	const cutoffs = [
 		Math.max(totals[0] / 81 * 1080, 100),

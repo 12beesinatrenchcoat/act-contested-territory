@@ -1,8 +1,19 @@
 <script lang="ts">
+	import { Image } from "@unpic/svelte";
 	let { totals = [0, 0, 0] } = $props();
 </script>
 
 <footer>
+	<div id="chicken">
+		<Image
+			id="chicken"
+			src="https://assets.glasseater.moe/chicken.png"
+			alt="A photo of a chicken."
+			width="200"
+			options={{ cloudflare: { domain: "assets.glasseater.moe" } }}
+			fallback="cloudflare"
+		/>
+	</div>
 	<div
 		id="light"
 		class:winning={totals[0] > totals[1]}
@@ -80,5 +91,13 @@
 
 	.losing {
 		filter: saturate(0.7);
+	}
+
+	#chicken {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: -99;
+		pointer-events: none;
 	}
 </style>
