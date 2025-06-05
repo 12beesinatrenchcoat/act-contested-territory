@@ -1,7 +1,7 @@
 <script>
-	import { onMount } from "svelte";
-	import { invalidate } from "$app/navigation";
-	import { base } from "$app/paths";
+	// import { onMount } from "svelte";
+	// import { invalidate } from "$app/navigation";
+	// import { base } from "$app/paths";
 
 	import Leaderboard from "$lib/Leaderboard.svelte";
 	import Tile from "$lib/Tile.svelte";
@@ -19,18 +19,18 @@
 		selectedName = tile;
 	};
 
-	onMount(() => {
-		const interval = setInterval(() => {
-			try {
-				console.log("fetching new data");
-				invalidate(base + "/api/data");
-			} catch (error) {
-				console.error("Failed to fetch new data", error);
-			}
-		}, 90000);
+	// onMount(() => {
+	// 	const interval = setInterval(() => {
+	// 		try {
+	// 			console.log("fetching new data");
+	// 			invalidate(base + "/api/data");
+	// 		} catch (error) {
+	// 			console.error("Failed to fetch new data", error);
+	// 		}
+	// 	}, 90000);
 
-		return () => clearInterval(interval);
-	});
+	// 	return () => clearInterval(interval);
+	// });
 
 	const description =
 		"In a desperate conflict with a ruthless enemy…\nA monthly event for the Arcaea Community Tournaments Discord server. Not affiliated with lowiro.";

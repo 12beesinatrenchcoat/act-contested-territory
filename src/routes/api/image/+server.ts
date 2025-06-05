@@ -14,7 +14,6 @@ const colors = {
 	light2: "#209bdd",
 	light3: "#122c6f",
 
-
 	FTR: "#8840bf",
 	ETR: "#937dd4",
 	BYD: "#d92f00",
@@ -27,6 +26,11 @@ const ctx = canvas.getContext("2d");
 ctx.scale(SCALE, SCALE);
 
 export async function GET({ fetch, setHeaders }) {
+	/* EVENT HAS ENDED! */
+	return Response.redirect("https://assets.glasseater.moe/ctmap/finalmap.jpg", 301);
+
+	/* Previously live code follows. */
+
 	console.log("Image request recieved!");
 	console.time()
 
@@ -162,7 +166,8 @@ export async function GET({ fetch, setHeaders }) {
 
 	// Title
 	drawText(titilliumWebRegular, "Monthly 2025-05: Contested Territory", 50, 40, 28);
-	drawText(titilliumWebRegular, "Last updated: " + new Date().toUTCString(), 510, 40, 14);
+	// drawText(titilliumWebRegular, "Last updated: " + new Date().toUTCString(), 510, 40, 14);
+	drawText(titilliumWebRegular, "Final Results", 510, 40, 14);
 
 	console.timeLog("default", "Everything else drawn…");
 

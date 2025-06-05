@@ -1,6 +1,10 @@
+/* eslint-disable no-unreachable */
+
 import { auth } from "google-auth-library";
 import { CREDS, SHEET_ID } from "$env/static/private";
 import { json } from "@sveltejs/kit";
+
+import finalData from "./data.json";;
 
 const keys = JSON.parse(CREDS);
 
@@ -31,6 +35,14 @@ const batchURL = "https://sheets.googleapis.com/v4/spreadsheets/" + SHEET_ID
  * @returns {Response<Data>}
  */
 export async function GET({ setHeaders }) {
+	/* Event is over! */
+	setHeaders({
+		"cache-control": "public, max-age=604800"
+	});
+	return json(finalData);
+
+	/* Previously live code follows. */
+
 	const mapPromise = client.request({ url: mapURL });
 	const batchPromise = client.request({ url: batchURL });
 	let response;
@@ -122,7 +134,6 @@ export async function GET({ setHeaders }) {
 
 		})
 		.catch(error => {
-
 			console.error("Something went very wrong…", error.message);
 			response = new Response("Something went very wrong, please check back later. Ping @12beesinatrenchcoat if this happens after a minute.", {
 				status: 500,
@@ -130,6 +141,7 @@ export async function GET({ setHeaders }) {
 			})
 		});
 
+	// Lack of response means no error!
 	if (!response) {
 		response = json({
 			date,
