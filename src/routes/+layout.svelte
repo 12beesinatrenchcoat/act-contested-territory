@@ -5,6 +5,7 @@
 	let { children } = $props();
 	let settingsInstance: Settings;
 
+	/* Event is over, no longer needed
 	let now = $state(Date.now());
 	let timeUntilEnd = $derived(1748822400_000 - now);
 	let timeUntilEndString = $derived(
@@ -19,6 +20,9 @@
 	);
 
 	setInterval(() => (now = Date.now()), 500);
+	*/
+	const timeUntilEnd = 0;
+	const timeUntilEndString = "Event is over!";
 </script>
 
 <header>

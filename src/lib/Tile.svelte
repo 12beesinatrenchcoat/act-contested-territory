@@ -67,17 +67,22 @@
 			top: 0;
 			bottom: 0;
 			text-align: left;
-			padding: 0.2rch;
 			font-size: 1.15em;
-			font-weight: bold;
+			font-weight: 600;
 			color: white;
 			transition: opacity 0.15s;
 		}
 
+		/* Performance hack for shadow animation. */
 		&:before {
 			content: "";
-			box-shadow: 0 0 2em 0.5em #000;
+			box-shadow: 0 0 2em 2em #000;
 			opacity: 0;
+		}
+
+		&:after {
+			transition: all 0.33s;
+			line-height: 0.75em;
 		}
 
 		&:hover:before {
@@ -85,7 +90,8 @@
 		}
 
 		&:hover:after {
-			opacity: 0.2;
+			border-width: 0.1em !important;
+			background: transparent !important;
 		}
 	}
 
@@ -133,7 +139,7 @@
 		width: max-content;
 		display: none;
 		pointer-events: none;
-		text-shadow: 1px 1px 3px #000;
+		text-shadow: 1px 1px 4px #000;
 		font-size: 1.15em;
 		color: white;
 	}
@@ -146,7 +152,7 @@
 		display: block !important;
 		right: 0;
 		bottom: 0;
-		padding: 0.2ch 0.2ch 0.2ch 1ch;
+		padding: 0.2ch 0.4ch 0.2ch 1ch;
 		clip-path: polygon(0.8ch 0, 100% 0, 100% 100%, 0 100%);
 		z-index: 8;
 

@@ -3,6 +3,8 @@ import { createCanvas, loadImage } from "canvas";
 import formatScore from "$lib/formatScore"
 import opentype, { type Font } from "opentype.js";
 
+export const prerender = true;
+
 let exo: Font, titilliumWebRegular: Font, titilliumWebBold: Font;
 
 const colors = {

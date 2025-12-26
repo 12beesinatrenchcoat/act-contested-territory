@@ -54,8 +54,7 @@
 
 body {
 	margin: 0;
-	/* Conflict victory. normally --bg-1 */
-	background: #daccff;
+	background: var(--bg-1);
 	color: var(--fg-1);
 	font-family: "Titillium Web", sans-serif;
 	font-size: clamp(12px, 10.154px + 0.513vw, 20px);
@@ -64,11 +63,6 @@ body {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-}
-
-/* Conflict victory. */
-[data-theme="conflict"] body {
-	background: #332640;
 }
 
 main {

@@ -8,10 +8,19 @@
 	<section>
 		<h1>/api/</h1>
 		<p>
-			Hello! For some reason, this project has a bit of an API (not
-			really). Here's the endpoints.
+			Hello! For some reason, this project has a bit of an API (not really).
+			Here's the endpoints.
 			<br />
 			They're a lot of a mess.
+		</p>
+
+		<p>
+			<b>Note</b>: This API was regularly updated while the event was live. This
+			is no longer the case, and the cache times are now effectively infinite.
+			<br />
+			<b>Additional note</b>: This API was built on top of Google Sheets, and my
+			weird desire to not use named properties in JSON for some reason. So it's
+			really, really bad. Forgive me, I know better now. Probably.
 		</p>
 
 		<p>
@@ -46,8 +55,7 @@
 					</li>
 					<li>
 						<b>map[1]</b> <code>string</code>
-						- the image associated with the tile, if it exists. may be
-						null.
+						- the image associated with the tile, if it exists. may be null.
 					</li>
 					<li>
 						<b>map[2]</b> <code>number</code>
@@ -59,8 +67,8 @@
 					</li>
 					<li>
 						<b>map[4]</b> <code>number</code>
-						- the difference between light and conflict's score. &gt0
-						if light is winning, &lt0 if conflict is winning.
+						- the difference between light and conflict's score. &gt0 if light is
+						winning, &lt0 if conflict is winning.
 					</li>
 					<li>
 						<b>map[5]</b> <code>string</code>
@@ -70,8 +78,8 @@
 			</li>
 			<li>
 				<b>totals</b> <code>[number, number, number]</code>
-				- tiles controlled by team. totals[0] is light, totals[1] is conflict,
-				totals[2] is neutral.
+				- tiles controlled by team. totals[0] is light, totals[1] is conflict, totals[2]
+				is neutral.
 			</li>
 			<li>
 				<b>leaderboards</b>
