@@ -1,5 +1,5 @@
 # Monthly 2025-05: Contested Territory
-<img alt="Contested Territory icon" src="/static/icon.svg" height="256" align="right">
+<img alt="Contested Territory icon" src="/static/icon.svg" height="256" width="256" align="right">
 
 > In a desperate conflict with a ruthless enemy…
 
